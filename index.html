@@ -781,6 +781,15 @@ h1{margin:var(--s-5) 0;font-size:var(--fs-hero);font-weight:400;line-height:1.04
 .rodape__in{gap:var(--s-5)}
 }
 
+/* voltar ao topo */
+.topo-btn{position:fixed;right:max(14px,env(safe-area-inset-right));bottom:max(14px,env(safe-area-inset-bottom));z-index:900;display:grid;place-items:center;width:48px;height:48px;padding:0;border:1px solid var(--red-300);background:var(--acc);color:#fff;cursor:pointer;box-shadow:4px 4px 0 var(--red-700),0 12px 30px -8px #000;opacity:0;visibility:hidden;transform:translateY(16px);transition:opacity .35s,transform .4s var(--ease),visibility 0s .4s,background-color .2s,box-shadow .2s}
+.topo-btn.on{opacity:1;visibility:visible;transform:none;transition:opacity .35s,transform .4s var(--ease),visibility 0s,background-color .2s,box-shadow .2s}
+.topo-btn svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;transition:transform .25s}
+.topo-btn:hover{background:var(--red-500,#e8363d)}.topo-btn:hover svg{transform:translateY(-3px)}
+.topo-btn:active{transform:translate(2px,2px);box-shadow:2px 2px 0 var(--red-700)}
+.topo-btn:focus-visible{outline:2px solid #fff;outline-offset:3px}
+@media (min-width:1180px){.topo-btn{right:76px;bottom:28px}}
+
 @media (min-width:561px){.lq-stage{--k:.8}}
 @media (min-width:720px){.lq-stage{--k:1}}
 @media (min-width:960px){.hero .wrap{grid-template-columns:minmax(0,1fr) minmax(0,1.04fr);gap:var(--s-7)}.lq-stage{--k:.86}}
@@ -815,6 +824,7 @@ h1{margin:var(--s-5) 0;font-size:var(--fs-hero);font-weight:400;line-height:1.04
 </div>
 <div class="cortina" id="cortina" aria-hidden="true"><img src="Assets/web/logo-ec-200.webp" width="200" height="109" alt=""></div>
 <canvas id="fundo" aria-hidden="true"></canvas>
+<button class="topo-btn" id="topoBtn" type="button" aria-label="Voltar ao topo" tabindex="-1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
 <div class="dobra">
   <header class="topo">
     <div class="wrap">
@@ -1761,6 +1771,12 @@ a.addEventListener('click',function(ev){
 })();
 (function(){var f=document.querySelector('.final');if(!f||matchMedia('(pointer:coarse)').matches)return;
 f.addEventListener('pointermove',function(e){var r=f.getBoundingClientRect();f.style.setProperty('--mx',(e.clientX-r.left)+'px');f.style.setProperty('--my',(e.clientY-r.top)+'px')});
+})();
+(function(){var b=document.getElementById('topoBtn'),h=document.querySelector('.dobra');if(!b||!h)return;
+var on=false,tk=false;
+function chk(){tk=false;var v=scrollY>h.offsetHeight-120;if(v!==on){on=v;b.classList.toggle('on',v);b.tabIndex=v?0:-1}}
+addEventListener('scroll',function(){if(!tk){tk=true;requestAnimationFrame(chk)}},{passive:true});addEventListener('resize',chk);chk();
+b.addEventListener('click',function(){var rm=matchMedia('(prefers-reduced-motion: reduce)').matches;scrollTo({top:0,behavior:rm?'auto':'smooth'});try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}});
 })();
 </script>
 </body>
