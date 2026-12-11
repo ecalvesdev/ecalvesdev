@@ -3,8 +3,26 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Elias Castro · Páginas, sistemas de gestão e automações com IA</title>
-<meta name="description" content="Crio páginas, sistemas de gestão, automações e integrações com IA para quem quer menos trabalho repetido e mais controle.">
+<title>Elias Castro · Sites, sistemas e automações com IA</title>
+<meta name="description" content="Crio páginas, sistemas de gestão, automações e integrações com IA para quem quer menos trabalho repetido e mais controle. Atendo todo o Brasil.">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="author" content="Elias Castro">
+<link rel="canonical" href="https://www.eliascastro-dev.com.br/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:site_name" content="Elias Castro">
+<meta property="og:title" content="Elias Castro · Sites, sistemas e automações com IA">
+<meta property="og:description" content="Crio páginas, sistemas de gestão, automações e integrações com IA para quem quer menos trabalho repetido e mais controle. Atendo todo o Brasil.">
+<meta property="og:url" content="https://www.eliascastro-dev.com.br/">
+<meta property="og:image" content="https://www.eliascastro-dev.com.br/Assets/web/og-ec.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Logo E/C de Elias Castro, desenvolvedor">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Elias Castro · Sites, sistemas e automações com IA">
+<meta name="twitter:description" content="Crio páginas, sistemas de gestão, automações e integrações com IA para quem quer menos trabalho repetido e mais controle. Atendo todo o Brasil.">
+<meta name="twitter:image" content="https://www.eliascastro-dev.com.br/Assets/web/og-ec.jpg">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "ProfessionalService", "@id": "https://www.eliascastro-dev.com.br/#org", "name": "Elias Castro", "description": "Crio páginas, sistemas de gestão, automações e integrações com IA para quem quer menos trabalho repetido e mais controle. Atendo todo o Brasil.", "areaServed": {"@type": "Country", "name": "Brasil"}, "founder": {"@id": "https://www.eliascastro-dev.com.br/#pessoa"}, "sameAs": ["https://www.instagram.com/ecalves.dev/", "https://github.com/ecalvesdev"], "knowsLanguage": "pt-BR", "hasOfferCatalog": {"@type": "OfferCatalog", "name": "Serviços", "itemListElement": [{"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Páginas e lojas virtuais"}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Sistemas de gestão"}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Automações"}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Integrações com IA e atendimento com IA"}}]}, "url": "https://www.eliascastro-dev.com.br/", "logo": "https://www.eliascastro-dev.com.br/Assets/web/logo-ec-640.webp", "image": "https://www.eliascastro-dev.com.br/Assets/web/og-ec.jpg"}, {"@type": "Person", "@id": "https://www.eliascastro-dev.com.br/#pessoa", "name": "Elias Castro", "jobTitle": "Desenvolvedor", "worksFor": {"@id": "https://www.eliascastro-dev.com.br/#org"}, "sameAs": ["https://www.instagram.com/ecalves.dev/", "https://github.com/ecalvesdev"], "url": "https://www.eliascastro-dev.com.br/"}, {"@type": "WebSite", "@id": "https://www.eliascastro-dev.com.br/#site", "name": "Elias Castro", "inLanguage": "pt-BR", "publisher": {"@id": "https://www.eliascastro-dev.com.br/#org"}, "url": "https://www.eliascastro-dev.com.br/"}]}</script>
 <meta name="theme-color" content="#080505">
 <link rel="icon" type="image/png" sizes="32x32" href="Assets/web/favicon-32.png">
 <link rel="icon" type="image/png" sizes="48x48" href="Assets/web/favicon-48.png">
@@ -631,7 +649,8 @@ h1{margin:var(--s-5) 0;font-size:var(--fs-hero);font-weight:400;line-height:1.04
 /* Como eu trabalho: etapas em órbita (adaptado de template Upward Creative Academy, uso licenciado em projeto próprio) */
 .orb{overflow:hidden}
 .orb .wrap{position:relative;z-index:1}
-.orb-in{display:grid;gap:var(--s-7);align-items:center}
+.orb-in{display:grid;gap:var(--s-6);align-items:center}
+.orb-cab{order:1}.orb-stage{order:2}.orb-pan{order:3}
 .orb-pill{display:inline-flex;align-items:center;gap:var(--s-3);margin:0 0 var(--s-5);padding:7px 12px;border:1px solid var(--line-2);color:var(--text-2);font:var(--fs-micro) var(--f-mono);letter-spacing:.08em;text-transform:uppercase}
 .orb-pill i{width:7px;height:7px;background:var(--acc);animation:pisca 1.6s ease-in-out infinite}
 .orb .titulo{margin:0 0 var(--s-4)}
@@ -679,8 +698,8 @@ h1{margin:var(--s-5) 0;font-size:var(--fs-hero);font-weight:400;line-height:1.04
 .orb-node i svg{width:16px;height:16px}
 .orb-node.is-active{background:var(--acc);border-color:var(--red-300);color:#fff;box-shadow:5px 5px 0 var(--red-700),0 0 40px #d62b3280}
 .orb-node.is-active i{background:var(--red-700)}
-@media (min-width:900px){.orb-in{grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr);gap:var(--s-8)}}
-@media (max-width:899px){.orb-stage{order:-1;height:380px}.orb-core{width:120px;height:120px;margin:-60px 0 0 -60px}.orb-corelbl{top:calc(50% + 74px)}.orb-node{padding:6px 12px 6px 6px;font-size:.8rem}.orb-node i{width:28px;height:28px}}
+@media (min-width:900px){.orb-in{grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr);grid-template-rows:auto auto;gap:var(--s-6) var(--s-8)}.orb-cab,.orb-pan,.orb-stage{order:0}.orb-cab{grid-column:1;grid-row:1;align-self:end}.orb-pan{grid-column:1;grid-row:2;align-self:start}.orb-stage{grid-column:2;grid-row:1/3}}
+@media (max-width:899px){.orb-stage{height:360px;margin-inline:-8px}.orb-core{width:120px;height:120px;margin:-60px 0 0 -60px}.orb-corelbl{top:calc(50% + 74px)}.orb-node{padding:6px 12px 6px 6px;font-size:.8rem}.orb-node i{width:28px;height:28px}}
 @media (prefers-reduced-motion:reduce){.orb *,.orb *::before{transition:none!important}}
 
 /* preloader: linha que vira gráfico (adaptado de template Upward Creative Academy, uso licenciado em projeto próprio) */
@@ -742,8 +761,25 @@ h1{margin:var(--s-5) 0;font-size:var(--fs-hero);font-weight:400;line-height:1.04
 .pre-bl{left:clamp(16px,3.4vw,44px);bottom:clamp(18px,3.4vw,34px)}
 .pre-br{right:clamp(16px,3.4vw,44px);bottom:clamp(18px,3.4vw,34px)}
 .pre.is-out .pre-c{opacity:0}
-@media (max-width:760px){.pre-card{height:min(440px,64vh);top:50%}.pre-kpis{left:18px;right:18px;gap:8px;font-size:.58rem}.pre-kpis b{font-size:1rem}.pre-kpis>:nth-child(3){display:none}.pre-kpis{grid-template-columns:1fr 1fr}.pre-head,.pre-plot{left:18px;right:18px}.pre-tr{font-size:.6rem;gap:5px 12px}.pre-tr :nth-child(n+5){display:none}.pre-br{display:none}}
+@media (max-width:760px){.pre-card{height:min(440px,64vh);top:50%}.pre-kpis{left:18px;right:18px;gap:8px;font-size:.58rem}.pre-kpis b{font-size:1rem}.pre-kpis>:nth-child(3){display:none}.pre-kpis{grid-template-columns:1fr 1fr}.pre-head,.pre-plot{left:18px;right:18px}.pre-tr{font-size:.6rem;gap:5px 12px}.pre-tr :nth-child(n+5){display:none}.pre-tl span{display:none}.pre-leg{top:auto;bottom:-34px}.pre-head b{font-size:1.25rem}.pre-br{display:none}}
 @media (prefers-reduced-motion:reduce){.pre{display:none!important}}
+
+/* celular: toque, leitura e alvos maiores */
+.so-toque{display:none}
+@media (hover:none),(pointer:coarse){.so-mouse{display:none}.so-toque{display:inline}}
+@media (pointer:coarse){
+.ref{position:relative}.ref::after{content:"";position:absolute;inset:-14px -10px}
+.fontes a,.rodape__lista a,.rodape__leg span{display:inline-block;padding-block:9px}
+.link{display:inline-block;padding-block:12px}
+.calc-range{height:44px}
+.car-b{width:48px;min-height:52px}
+.marca-logo{padding:8px 0}
+.rodape__lista li{align-items:center}
+}
+@media (max-width:560px){
+.secao{scroll-margin-top:12px}
+.rodape__in{gap:var(--s-5)}
+}
 
 @media (min-width:561px){.lq-stage{--k:.8}}
 @media (min-width:720px){.lq-stage{--k:1}}
@@ -1035,7 +1071,7 @@ h1{margin:var(--s-5) 0;font-size:var(--fs-hero);font-weight:400;line-height:1.04
     <div class="cab">
       <span class="rotulo rv">Projetos</span>
       <h2 class="titulo rv" id="projetos-t">Projetos e <em>demonstrações</em></h2>
-      <p class="fecho rv" style="max-width:46ch;color:var(--text-2);font-size:var(--fs-lead);margin:0">Passe o mouse ou arraste para girar os projetos.</p>
+      <p class="fecho rv" style="max-width:46ch;color:var(--text-2);font-size:var(--fs-lead);margin:0"><span class="so-mouse">Passe o mouse ou arraste</span><span class="so-toque">Arraste com o dedo</span> para girar os projetos.</p>
     </div>
     <div class="carrossel" role="region" aria-roledescription="carrossel" aria-label="Projetos">
 <div class="car-cena"><ul class="galeria car-anel">
@@ -1091,7 +1127,7 @@ h1{margin:var(--s-5) 0;font-size:var(--fs-hero);font-weight:400;line-height:1.04
       </li>
     </ul></div>
 <div class="car-ctl"><button class="car-b car-prev" type="button" aria-label="Projeto anterior"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><p class="car-info" aria-live="polite"><span class="car-n">01 / 03</span><b class="car-leg">Sistema de gestão</b></p><button class="car-b car-next" type="button" aria-label="Próximo projeto"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div>
-<p class="car-dica">Passe o mouse ou arraste para girar. Clique na imagem da frente para ampliar.</p>
+<p class="car-dica"><span class="so-mouse">Passe o mouse ou arraste para girar. Clique na imagem da frente para ampliar.</span><span class="so-toque">Arraste para girar. Toque na imagem da frente para ampliar.</span></p>
 </div>
     <div class="servicos__fim rv">
       <p>Quer algo assim para a sua rotina? Me conta o que mais atrapalha hoje.</p>
@@ -1108,10 +1144,12 @@ h1{margin:var(--s-5) 0;font-size:var(--fs-hero);font-weight:400;line-height:1.04
 <section class="secao secao--cheia orb" id="processo" aria-labelledby="processo-t">
   <div class="wrap">
     <div class="orb-in">
-      <div class="orb-txt">
+      <div class="orb-cab">
         <p class="orb-pill"><i></i>Processo · 3 etapas</p>
         <h2 class="titulo" id="processo-t">Como eu <em>trabalho</em></h2>
         <p class="orb-lead">Clique em uma etapa para ver.</p>
+        </div>
+      <div class="orb-pan">
         <ul class="orb-list">
           <li data-tag="Escuto" data-metric="01" data-unit="de 03"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 9.5h8M8 12.5h5"/></svg><h3>Escuto</h3><p>Como é o seu dia hoje.</p></li>
           <li data-tag="Começo" data-metric="02" data-unit="de 03"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 21V4M6 4h12l-3 4 3 4H6"/></svg><h3>Começo</h3><p>Pelo que mais atrapalha.</p></li>
@@ -1437,7 +1475,7 @@ var cv=document.getElementById('fundo');if(!cv||!cv.getContext)return;
 var cx=cv.getContext('2d'),RM=matchMedia('(prefers-reduced-motion: reduce)').matches,FINE=matchMedia('(hover: hover) and (pointer: fine)').matches;
 var W=0,H=0,DPR=1,mx=-9999,my=-9999,gx=0,gy=0,tx=0,ty=0,sx=0,sy=0,sv=0,lastY=scrollY,run=false,t0=performance.now();
 var SP=46;
-function size(){DPR=Math.min(devicePixelRatio||1,1.5);W=innerWidth;H=innerHeight;cv.width=W*DPR;cv.height=H*DPR;cv.style.width=W+'px';cv.style.height=H+'px';cx.setTransform(DPR,0,0,DPR,0,0);gx=W*.7;gy=H*.4}
+function size(){DPR=Math.min(devicePixelRatio||1,FINE?1.5:1);W=innerWidth;H=innerHeight;cv.width=W*DPR;cv.height=H*DPR;cv.style.width=W+'px';cv.style.height=H+'px';cx.setTransform(DPR,0,0,DPR,0,0);gx=W*.7;gy=H*.4}
 function frame(now){
   var t=(now-t0)/1000;
   if(mx<0){tx=W*(.5+.3*Math.sin(t*.22));ty=H*(.45+.2*Math.cos(t*.17))}else{tx=mx;ty=my}
@@ -1449,7 +1487,7 @@ function frame(now){
   g.addColorStop(0,'rgba(214,43,50,'+(.2+sv*.12).toFixed(3)+')');g.addColorStop(.45,'rgba(140,22,30,.07)');g.addColorStop(1,'rgba(0,0,0,0)');
   cx.fillStyle=g;cx.fillRect(0,0,W,H);
   var ang=(-52+sy*5)*Math.PI/180,rz=sx*.09,ca=Math.cos(ang),sa=Math.sin(ang),cz=Math.cos(rz),sz=Math.sin(rz);
-  var cols=Math.ceil(W/SP)+14,rows=34,D=1000,off=(scrollY*.35+t*14)%SP,R=240,R2=R*R,hx=gx,hy=gy;
+  var cols=Math.ceil(W/SP)+14,rows=FINE?34:26,D=1000,off=(scrollY*.35+t*14)%SP,R=FINE?190:120,R2=R*R,hx=gx,hy=gy;
   for(var j=0;j<rows;j++){
     var wy=(j-rows*.5)*SP*1.25-off+SP*.5;
     for(var i=0;i<cols;i++){
@@ -1457,12 +1495,12 @@ function frame(now){
       var x1=wx*cz-wy*sz,y1=wx*sz+wy*cz;
       var y2=y1*ca,z2=y1*sa+420;
       var s=D/(D+z2);if(s<=0.2)continue;
-      var px=W*.5+x1*s,py=H*.46+y2*s;
+      var px=W*.5+x1*s,py=H*.5+y2*s+H*.08;
       if(px<-20||px>W+20||py<-20||py>H+20)continue;
       var ddx=px-hx,ddy=py-hy,d2=ddx*ddx+ddy*ddy,k=0;
       if(d2<R2*2.2){k=Math.exp(-d2/R2);var dd=Math.sqrt(d2)||1;px+=ddx/dd*k*16;py+=ddy/dd*k*16-k*10}
       var wave=.5+.5*Math.sin(t*1.4+i*.35+j*.5);
-      var a=Math.min(1,(.26+.3*s+k*.8+sv*.15)*(.7+.3*wave)),sz2=2.2*s+k*4+.6;
+      var a=Math.min(1,(.1+.16*s+k*(FINE?.7:.32)+sv*.12)*(.7+.3*wave)*(FINE?1:.62)),sz2=1.4*s+k*(FINE?3.2:1.6)+.4;
       cx.fillStyle=k>.08?'rgba(236,70,76,'+a.toFixed(3)+')':'rgba(255,255,255,'+(a*.7).toFixed(3)+')';
       cx.fillRect(px-sz2*.5,py-sz2*.5,sz2,sz2);
     }
@@ -1486,7 +1524,7 @@ var MAP=[['.secao .rotulo','left'],['.secao .titulo','clip'],['.secao .fecho','b
  ['.servico > div:first-child','left'],['.servico > div:last-child','right'],
  ['.servicos__fim','up'],['.fontes','blur'],
  ['.cel-pill','left'],['.cel-t','clip'],['.cel-lead','blur'],['.cel-fact','flip'],['.cel-seg','up'],['.cel-stage','zoom'],
- ['.calc-pill','left'],['.calc-t','clip'],['.calc-lead','blur'],['.calc-ctrl','left'],['.calc-aviso','up'],['.calc-panel','right'],['.carrossel','zoom'],['.orb-txt','left'],['.orb-stage','right'],['.final','zoom'],['.rodape__in','up']];
+ ['.calc-pill','left'],['.calc-t','clip'],['.calc-lead','blur'],['.calc-ctrl','left'],['.calc-aviso','up'],['.calc-panel','right'],['.carrossel','zoom'],['.orb-cab','left'],['.orb-stage','zoom'],['.orb-pan','up'],['.final','zoom'],['.rodape__in','up']];
 var items=[];
 MAP.forEach(function(m){[].slice.call(document.querySelectorAll(m[0])).forEach(function(el,i){
   if(el.hasAttribute('data-fx'))return;
@@ -1606,7 +1644,7 @@ var nodes=data.map(function(dt,i){var b=document.createElement('button');b.type=
   b.innerHTML='<i aria-hidden="true">'+dt.icon+'</i>';var t=document.createElement('span');t.textContent=dt.tag;b.appendChild(t);stage.appendChild(b);
   spokes.push(mk('line',{class:'orb-spoke'}));pulses.push(mk('circle',{class:'orb-pulse',r:2.2}));return{el:b,a:i/N*Math.PI*2-Math.PI/2}});
 var spin=0,speed=.16,target=.16,cur=0,hover=-1,raf=0,lastT=0,visible=false,touched=false,timer=0,W=0,H=0,rx=0,ry=0;
-function measure(){W=stage.clientWidth;H=stage.clientHeight;rx=Math.min(W*.44,330);ry=Math.min(H*.3,150);
+function measure(){W=stage.clientWidth;H=stage.clientHeight;rx=Math.min(W*(W<500?.3:.44),330);ry=Math.min(H*.3,150);
   ring.setAttribute('cx',W/2);ring.setAttribute('cy',H/2);ring.setAttribute('rx',rx);ring.setAttribute('ry',ry);
   ring2.setAttribute('cx',W/2);ring2.setAttribute('cy',H/2);ring2.setAttribute('rx',rx*1.22);ring2.setAttribute('ry',ry*1.22)}
 function select(i,animate){cur=(i+N)%N;var dt=data[cur];
@@ -1693,7 +1731,7 @@ function leave(fast){if(phase!=='in')return;phase='out';clear();setP(1);perf();
     for(var j=0;j<n;j++){var lk=Math.max(0,Math.min(1,(k*D-j*34)/520));if(lk<1)done1=false;var e=lk===1?1:1-Math.pow(2,-10*lk)*Math.cos(lk*8.5);ys[j]=from[j]+(Y[j]-from[j])*e;ys2[j]=from2[j]+(Y2[j]-from2[j])*e}
     var dd=path(ys);line.setAttribute('d',dd);before.setAttribute('d',path(ys2));before.style.opacity=Math.min(1,k*1.4);var ke=1-Math.pow(1-Math.min(1,k*1.1),3);put('k1',Math.round(12*ke)+' h');put('k2',Math.round(340*ke).toString());area.setAttribute('d',dd+'L1000 200L0 200Z');
     area.setAttribute('opacity',Math.min(1,k*1.6).toFixed(2));grid.setAttribute('opacity',Math.min(1,k*1.4).toFixed(2));
-    if(k>.55&&!L.classList.contains('is-peak')){var bx=plot.clientWidth,by=Y[n-1]/200*plot.clientHeight;badge.style.left=Math.max(0,bx-130)+'px';badge.style.top=Math.max(-40,by-62)+'px';L.classList.add('is-peak')}
+    if(k>.55&&!L.classList.contains('is-peak')){var bx=plot.clientWidth,by=Y[n-1]/200*plot.clientHeight;badge.style.left=Math.max(0,bx-130)+'px';badge.style.top=Math.max(plot.clientWidth<500?0:-40,by-62)+'px';L.classList.add('is-peak')}
     if(!done1||k<1)raf=requestAnimationFrame(grow);else{raf=0;later(lift,420)}})(t1);
   later(function(){if(!L.classList.contains('is-out'))lift()},D+1600)}
 function lift(){if(L.classList.contains('is-out'))return;L.classList.add('is-out');
