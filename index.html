@@ -203,6 +203,8 @@
 <!-- Layout da primeira dobra e leque 3D (usa só os tokens do design system) -->
 <style>
 *{box-sizing:border-box}
+html{scrollbar-width:none;-ms-overflow-style:none}
+html::-webkit-scrollbar,body::-webkit-scrollbar{display:none;width:0;height:0}
 body{margin:0;background:var(--bg);color:var(--text);font:330 var(--fs-body)/1.62 var(--f-sans)}
 .wrap{width:100%;max-width:1240px;margin-inline:auto;padding-inline:clamp(16px,4vw,40px)}
 .dobra{display:flex;flex-direction:column;min-height:100vh;min-height:100svh}
