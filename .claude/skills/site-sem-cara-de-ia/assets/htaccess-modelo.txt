@@ -1,0 +1,71 @@
+# =============================================================================
+# Modelo de .htaccess · skill "site-sem-cara-de-ia" · Upward Academy
+# Para Hostinger, Locaweb, HostGator, KingHost e outras hospedagens com Apache
+# ou LiteSpeed.
+#
+# COMO USAR: renomeie este arquivo para .htaccess (com o ponto na frente) e
+# coloque na pasta public_html, junto do index.html. Se já existir um
+# .htaccess (WordPress, por exemplo), junte com cuidado e guarde uma cópia.
+# Se o site usa Cloudflare com SSL "Flexível", troque para "Completo
+# (estrito)" antes, senão o redirecionamento para https entra em loop.
+# =============================================================================
+
+# 1) HTTPS obrigatório e endereço oficial SEM www.
+#    Se o endereço oficial for COM www, troque as três linhas RewriteCond e a
+#    RewriteRule pelo bloco comentado logo abaixo.
+RewriteEngine On
+RewriteCond %{HTTPS} off [OR]
+RewriteCond %{HTTP_HOST} ^www\. [NC]
+RewriteCond %{HTTP_HOST} ^(?:www\.)?(.+)$ [NC]
+RewriteRule ^ https://%1%{REQUEST_URI} [L,NE,R=301]
+
+# Oficial COM www:
+# RewriteCond %{HTTPS} off [OR]
+# RewriteCond %{HTTP_HOST} !^www\. [NC]
+# RewriteCond %{HTTP_HOST} ^(?:www\.)?(.+)$ [NC]
+# RewriteRule ^ https://www.%1%{REQUEST_URI} [L,NE,R=301]
+
+# 2) Página 404 personalizada (o arquivo 404.html precisa existir)
+ErrorDocument 404 /404.html
+
+# 3) Bloqueia arquivos que nunca devem ser baixados (.env, .git, backups, mapas de código)
+<FilesMatch "^\.">
+  Require all denied
+</FilesMatch>
+<FilesMatch "\.(env|log|sql|bak|old|map)$">
+  Require all denied
+</FilesMatch>
+RedirectMatch 404 /\.git
+
+# 4) Cabeçalhos de segurança
+<IfModule mod_headers.c>
+  Header always set Strict-Transport-Security "max-age=31536000; includeSubDomains"
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+  Header always set X-Frame-Options "SAMEORIGIN"
+  Header always set Permissions-Policy "camera=(), microphone=(), geolocation=()"
+</IfModule>
+
+# 5) Compressão (arquivos menores = site mais rápido)
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE text/html text/plain text/css text/xml application/xml application/javascript application/json image/svg+xml
+</IfModule>
+
+# 6) Cache no navegador
+#    1 ano para arquivos com nome versionado (o build do Vite gera nomes
+#    como app-3f9a2c.js). Se você edita estilo.css e script.js direto, troque
+#    "1 year" por "1 week" nessas linhas, senão o visitante demora a ver a mudança.
+<IfModule mod_expires.c>
+  ExpiresActive On
+  ExpiresByType text/html "access plus 0 seconds"
+  ExpiresByType text/css "access plus 1 year"
+  ExpiresByType application/javascript "access plus 1 year"
+  ExpiresByType image/webp "access plus 1 year"
+  ExpiresByType image/avif "access plus 1 year"
+  ExpiresByType image/jpeg "access plus 1 year"
+  ExpiresByType image/png "access plus 1 year"
+  ExpiresByType image/svg+xml "access plus 1 year"
+  ExpiresByType image/x-icon "access plus 1 month"
+  ExpiresByType font/woff2 "access plus 1 year"
+  ExpiresByType video/mp4 "access plus 1 year"
+</IfModule>

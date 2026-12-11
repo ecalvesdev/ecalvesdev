@@ -1,0 +1,307 @@
+/* Feira em Casa — o que é de cada página */
+
+/* ================= Início (index.html) ================= */
+.hero {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 32px;
+  background: linear-gradient(135deg, var(--verde) 0%, #66BB6A 100%);
+  color: #fff;
+  border-radius: var(--raio);
+  box-shadow: var(--sombra);
+  padding: 40px;
+  margin-bottom: 24px;
+}
+.hero-texto { max-width: 560px; }
+.hero h2 { color: #fff; font-size: 32px; margin: 12px 0 10px; }
+.hero p { color: rgba(255, 255, 255, 0.9); font-size: 15px; }
+.hero-acoes { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 22px; }
+
+.hero-destaque {
+  flex-shrink: 0;
+  width: 190px;
+  height: 190px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.16);
+  border: 2px dashed rgba(255, 255, 255, 0.5);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 24px;
+}
+.hero-destaque strong { font-size: 34px; line-height: 1; }
+.hero-destaque span { font-size: 13px; margin-top: 6px; color: rgba(255, 255, 255, 0.9); }
+
+.beneficios {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+  margin-bottom: 24px;
+}
+.beneficio { display: flex; gap: 16px; align-items: flex-start; margin-bottom: 0; }
+.beneficio h3 { font-size: 15px; margin-bottom: 4px; }
+.beneficio p { color: var(--texto-suave); font-size: 13px; }
+.beneficio-icone {
+  width: 48px;
+  height: 48px;
+  border-radius: 14px;
+  display: grid;
+  place-items: center;
+  color: #fff;
+  flex-shrink: 0;
+}
+.icone-verde { background: var(--verde-medio); }
+.icone-laranja { background: var(--laranja); }
+.icone-azul { background: var(--azul); }
+
+.grade-produtos {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+}
+
+.produto-card {
+  border: 1px solid var(--borda);
+  border-radius: var(--raio);
+  box-shadow: var(--sombra);
+  background: var(--superficie);
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.produto-topo { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 8px; }
+.produto-selos { display: flex; flex-direction: column; align-items: flex-end; gap: 4px; }
+.produto-nome { font-size: 15px; }
+.produto-info { color: var(--texto-suave); font-size: 12px; }
+.produto-preco { display: flex; align-items: baseline; flex-wrap: wrap; gap: 6px; margin: 4px 0 10px; }
+.produto-preco strong { font-size: 18px; color: var(--texto-titulo); }
+.preco-antigo { text-decoration: line-through; color: var(--texto-suave); font-size: 12px; }
+.produto-unidade { color: var(--texto-suave); font-size: 12px; }
+.produto-card .btn-adicionar { margin-top: auto; }
+
+.grade-categorias {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 20px;
+}
+.categoria-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 8px;
+  padding: 20px 12px;
+  border: 1px solid var(--borda);
+  border-radius: var(--raio);
+  box-shadow: var(--sombra);
+  color: var(--texto);
+}
+.categoria-card:hover { text-decoration: none; border-color: var(--verde); }
+.categoria-nome { font-weight: 700; color: var(--texto-titulo); }
+.categoria-qtd { color: var(--texto-suave); font-size: 12px; }
+
+/* ================= Loja (loja.html) ================= */
+.filtros { display: flex; flex-direction: column; gap: 16px; }
+
+.grade-produtos-loja { grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); }
+
+.vazio { text-align: center; padding: 40px 16px; }
+.vazio h3 { font-size: 17px; margin-bottom: 6px; }
+.vazio p { color: var(--texto-suave); margin-bottom: 16px; }
+
+/* ================= Meus pedidos (pedidos.html) ================= */
+.pedido-resumo {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+.pedido-resumo h3 { font-size: 17px; }
+.pedido-previsao { text-align: right; }
+.pedido-previsao strong { display: block; font-size: 20px; color: var(--verde); }
+
+.etapas {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+  margin-bottom: 24px;
+  counter-reset: etapa;
+}
+.etapa {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 6px;
+  color: var(--texto-suave);
+}
+.etapa::before {
+  content: '';
+  position: absolute;
+  top: 13px;
+  left: calc(-50% + 18px);
+  right: calc(50% + 18px);
+  height: 3px;
+  background: var(--borda);
+}
+.etapa:first-child::before { display: none; }
+.etapa-marca {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--borda);
+  border: 3px solid var(--superficie);
+  box-shadow: 0 0 0 2px var(--borda);
+}
+.etapa strong { font-size: 13px; }
+.etapa small { font-size: 12px; }
+.etapa.feita { color: var(--texto); }
+.etapa.feita .etapa-marca { background: var(--verde); box-shadow: 0 0 0 2px var(--verde); }
+.etapa.feita::before, .etapa.atual::before { background: var(--verde); }
+.etapa.atual { color: var(--verde); }
+.etapa.atual .etapa-marca { background: var(--laranja); box-shadow: 0 0 0 2px var(--laranja); }
+
+.pedido-info {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  background: var(--creme);
+  border-radius: var(--raio-pequeno);
+  padding: 14px 16px;
+  font-size: 13px;
+}
+
+.grade-pedidos {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20px;
+}
+.card-pedido {
+  border: 1px solid var(--borda);
+  border-radius: var(--raio);
+  box-shadow: var(--sombra);
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.card-pedido-topo { display: flex; justify-content: space-between; align-items: center; }
+.card-pedido-topo h3 { font-size: 15px; }
+.mini-thumbs { display: flex; }
+.mini-thumbs .thumb { margin-right: -6px; }
+.card-pedido-rodape {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-top: 4px;
+}
+.card-pedido-rodape strong { font-size: 17px; color: var(--texto-titulo); }
+.card-pedido-acoes { display: flex; gap: 8px; flex-wrap: wrap; }
+.btn-repetir { white-space: nowrap; }
+.lista-itens-compacta { border-top: 1px solid var(--borda); padding-top: 4px; }
+
+/* ================= Minha conta (conta.html) ================= */
+.grade-conta {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0 24px;
+  align-items: start;
+}
+
+.perfil-topo { display: flex; align-items: center; gap: 16px; margin-bottom: 20px; }
+.perfil-topo h2 { font-size: 20px; }
+.perfil-numeros {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  margin-bottom: 20px;
+}
+.perfil-numero {
+  background: var(--verde-claro);
+  border-radius: var(--raio-pequeno);
+  padding: 12px;
+  text-align: center;
+}
+.perfil-numero strong { display: block; font-size: 17px; color: var(--verde); }
+.perfil-numero span { font-size: 11px; color: var(--texto-suave); }
+.perfil-dados { display: flex; flex-direction: column; gap: 10px; margin-bottom: 20px; }
+.perfil-dados dt { font-size: 12px; color: var(--texto-suave); }
+.perfil-dados dd { font-weight: 600; }
+
+.lista-enderecos { display: flex; flex-direction: column; gap: 12px; }
+.endereco {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  border: 1px solid var(--borda);
+  border-radius: var(--raio-pequeno);
+  padding: 14px 16px;
+}
+.endereco h3 { font-size: 15px; margin-bottom: 2px; }
+.endereco-principal { border-color: var(--verde); background: var(--verde-claro); }
+
+.lista-pagamentos { display: flex; flex-direction: column; gap: 10px; }
+.opcao-pagamento {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  border: 1px solid var(--borda);
+  border-radius: var(--raio-pequeno);
+  padding: 12px 16px;
+  cursor: pointer;
+}
+.opcao-pagamento small { display: block; color: var(--texto-suave); font-size: 12px; }
+.opcao-pagamento input { accent-color: var(--verde); }
+
+.opcao {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--borda);
+  cursor: pointer;
+}
+.opcao:last-child { border-bottom: none; }
+.opcao input { accent-color: var(--verde); width: 18px; height: 18px; }
+
+.sair-card h2 { font-size: 18px; margin-bottom: 6px; }
+.sair-card p { margin-bottom: 16px; }
+
+/* ================= Celular ================= */
+@media (max-width: 1100px) {
+  .grade-produtos { grid-template-columns: repeat(3, 1fr); }
+  .grade-categorias { grid-template-columns: repeat(3, 1fr); }
+}
+
+@media (max-width: 768px) {
+  .hero { flex-direction: column; align-items: flex-start; padding: 24px; }
+  .hero h2 { font-size: 24px; }
+  .hero-destaque { display: none; }
+
+  .beneficios { grid-template-columns: 1fr; gap: 12px; margin-bottom: 16px; }
+
+  .grade-produtos,
+  .grade-produtos-loja { grid-template-columns: repeat(2, 1fr); gap: 12px; }
+  .produto-card { padding: 12px; }
+  .produto-nome { font-size: 14px; }
+
+  .grade-categorias { grid-template-columns: repeat(2, 1fr); gap: 12px; }
+
+  .pedido-resumo { flex-direction: column; }
+  .pedido-previsao { text-align: left; }
+  .etapa strong { font-size: 11px; }
+  .pedido-info { grid-template-columns: 1fr; }
+  .grade-pedidos { grid-template-columns: 1fr; }
+
+  .grade-conta { grid-template-columns: 1fr; }
+  .endereco { flex-direction: column; align-items: flex-start; }
+}

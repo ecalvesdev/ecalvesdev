@@ -1,0 +1,12 @@
+# Cabeçalhos para Netlify e Cloudflare Pages · skill "site-sem-cara-de-ia"
+# Coloque este arquivo (nome exato: _headers) na pasta publicada (dist/ ou public/).
+/*
+  Strict-Transport-Security: max-age=31536000; includeSubDomains
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  X-Frame-Options: SAMEORIGIN
+  Permissions-Policy: camera=(), microphone=(), geolocation=()
+
+# Arquivos com nome versionado (gerados pelo build) podem ficar 1 ano em cache
+/assets/*
+  Cache-Control: public, max-age=31536000, immutable

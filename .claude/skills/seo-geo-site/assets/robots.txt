@@ -1,0 +1,24 @@
+# robots.txt — na raiz do domínio (https://SEU-DOMINIO.com.br/robots.txt). Cada subdomínio tem o seu
+# (https://lp.SEU-DOMINIO.com.br/robots.txt é outro arquivo).
+#
+# Para tirar uma página do Google (obrigado, checkout, propostas) use <meta name="robots" content="noindex"> NA
+# PÁGINA — não bloqueie aqui, senão o Google não enxerga o noindex.
+# "Disallow" só para o que não precisa ser lido de jeito nenhum (área de membros com login, /api).
+
+User-agent: *
+Allow: /
+Disallow: /area-de-membros/
+
+# OPCIONAL — não permitir TREINO de IA (os robôs de busca das IAs continuam liberados pelo "*" acima).
+# Cada robô segue só o grupo com o nome dele: repita aqui os "Disallow" do grupo "*" se precisar.
+# User-agent: GPTBot
+# User-agent: ClaudeBot
+# User-agent: CCBot
+# User-agent: Google-Extended
+# User-agent: Applebot-Extended
+# Disallow: /
+#
+# NÃO bloqueie OAI-SearchBot (busca do ChatGPT), Claude-SearchBot (busca do Claude) nem PerplexityBot (busca do
+# Perplexity): sem eles a marca não aparece nas respostas.
+
+Sitemap: https://SEU-DOMINIO.com.br/sitemap.xml

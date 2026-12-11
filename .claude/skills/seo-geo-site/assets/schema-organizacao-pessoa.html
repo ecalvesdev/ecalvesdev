@@ -1,0 +1,37 @@
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://SEU-DOMINIO.com.br/#org",
+      "name": "NOME DA EMPRESA",
+      "url": "https://SEU-DOMINIO.com.br/",
+      "logo": "https://SEU-DOMINIO.com.br/logo.png",
+      "description": "O QUE A EMPRESA FAZ, PARA QUEM, EM UMA FRASE.",
+      "founder": { "@id": "https://SEU-DOMINIO.com.br/#pessoa" },
+      "sameAs": ["https://www.instagram.com/PERFIL/", "https://www.youtube.com/@CANAL"]
+    },
+    {
+      "@type": "Person",
+      "@id": "https://SEU-DOMINIO.com.br/#pessoa",
+      "name": "NOME DA PESSOA",
+      "jobTitle": "PROFISSÃO / CARGO",
+      "image": "https://SEU-DOMINIO.com.br/foto.webp",
+      "worksFor": { "@id": "https://SEU-DOMINIO.com.br/#org" },
+      "sameAs": ["https://www.instagram.com/PERFIL/"]
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://SEU-DOMINIO.com.br/#site",
+      "url": "https://SEU-DOMINIO.com.br/",
+      "name": "NOME DA EMPRESA",
+      "inLanguage": "pt-BR",
+      "publisher": { "@id": "https://SEU-DOMINIO.com.br/#org" }
+    }
+  ]
+}
+</script>
+<!-- Escola/curso online: troque "Organization" por "EducationalOrganization".
+     CNPJ e endereço (se aparecem no site): "taxID": "00.000.000/0001-00",
+     "address": { "@type": "PostalAddress", "streetAddress": "…", "addressLocality": "…", "addressRegion": "UF", "addressCountry": "BR" } -->

@@ -1,0 +1,18 @@
+# NOME DA MARCA
+
+> O QUE A MARCA É, O QUE VENDE, PARA QUEM E ONDE, EM 2 A 3 FRASES. NÚMEROS SÓ SE FOREM REAIS (ex.: "mais de 850 alunos").
+
+## Produtos / cursos / serviços
+- [NOME](https://SEU-DOMINIO.com.br/PAGINA/): O QUE É EM UMA FRASE. PARA QUEM. O QUE INCLUI.
+- [NOME](https://SEU-DOMINIO.com.br/PAGINA/): …
+
+## Perguntas frequentes
+- PERGUNTA? RESPOSTA DIRETA EM 1 A 2 FRASES.
+- PERGUNTA? RESPOSTA.
+
+## Quem está por trás
+- NOME: QUEM É, EXPERIÊNCIA REAL, ONDE ENCONTRAR (Instagram, YouTube).
+
+## Empresa
+- RAZÃO SOCIAL / CNPJ (se aparece no site) · CIDADE/UF
+- Site: https://SEU-DOMINIO.com.br · Contato: LINK OU E-MAIL PÚBLICO

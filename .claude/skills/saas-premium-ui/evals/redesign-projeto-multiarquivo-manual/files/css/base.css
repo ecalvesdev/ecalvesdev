@@ -1,0 +1,78 @@
+/* Feira em Casa — base
+   Segue o MANUAL-DA-MARCA.md (2022): Nunito em todos os textos, peso 700 nos títulos;
+   verde #2E7D32 principal, laranja #F57C00 só para ofertas, creme #FFF8E1.
+   A fonte é carregada no <head> de cada página (Google Fonts). */
+
+:root {
+  --verde: #2E7D32;
+  --verde-escuro: #1B5E20;
+  --verde-medio: #43A047;
+  --verde-claro: #E8F5E9;
+  --laranja: #F57C00;
+  --laranja-claro: #FFF3E0;
+  --creme: #FFF8E1;
+  --azul: #1E88E5;
+  --vermelho: #E53935;
+
+  --fundo: #F4F6F3;
+  --superficie: #FFFFFF;
+  --texto: #333333;
+  --texto-titulo: #222222;
+  --texto-suave: #888888;
+  --borda: #E6E9E3;
+
+  --fonte: 'Nunito', sans-serif;
+  --raio: 16px;          /* rodada 1: era 8px */
+  --raio-pequeno: 10px;
+  --sombra: 0 10px 30px rgba(0, 0, 0, 0.08);  /* rodada 2: era 0 2px 6px */
+  --sombra-forte: 0 16px 40px rgba(0, 0, 0, 0.14);
+
+  --largura-sidebar: 250px;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  font-family: var(--fonte);
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--texto);
+  background: var(--fundo);
+}
+
+h1, h2, h3, h4 { font-weight: 700; color: var(--texto-titulo); line-height: 1.25; }
+
+a { color: var(--verde); text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+button, input, select { font-family: inherit; font-size: inherit; color: inherit; }
+button { cursor: pointer; }
+
+img { max-width: 100%; display: block; }
+
+ul, ol { list-style: none; }
+
+.layout { display: flex; min-height: 100vh; }
+
+.conteudo {
+  flex: 1;
+  min-width: 0;
+  padding: 28px 36px 48px;
+}
+
+.texto-suave { color: var(--texto-suave); font-size: 13px; }
+
+.oculto { display: none !important; }
+
+.icone {
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  flex-shrink: 0;
+}

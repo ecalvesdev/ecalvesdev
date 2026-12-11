@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Minha conta · Feira em Casa</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/componentes.css">
+<link rel="stylesheet" href="css/paginas.css">
+</head>
+<body data-pagina="conta">
+<div class="layout">
+  <aside class="sidebar" id="menu-lateral">
+    <a href="index.html" class="sidebar-logo"><img src="assets/logo-branco.svg" alt="Feira em Casa" width="180" height="40"></a>
+    <nav class="nav" aria-label="Principal">
+        <a href="index.html" class="nav-link"><svg class="icone" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>Início</a>
+        <a href="loja.html" class="nav-link"><svg class="icone" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>Loja</a>
+        <a href="pedidos.html" class="nav-link"><svg class="icone" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>Meus pedidos</a>
+        <a href="conta.html" class="nav-link ativo" aria-current="page"><svg class="icone" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>Minha conta</a>
+    </nav>
+    <div class="sidebar-ajuda">
+      <strong>Precisa de ajuda?</strong>
+      <p>Chama a gente no WhatsApp: (11) 94567-1234. Seg. a sáb., das 7h às 19h.</p>
+    </div>
+  </aside>
+  <div class="menu-fundo" data-fechar-menu></div>
+
+  <main class="conteudo">
+    <header class="topo">
+      <button class="menu-btn" type="button" data-abrir-menu aria-label="Abrir menu" aria-controls="menu-lateral" aria-expanded="false"><svg class="icone" viewBox="0 0 24 24" aria-hidden="true"><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/></svg></button>
+      <div class="topo-titulo">
+        <h1>Minha conta</h1>
+        <p class="topo-sub">Seus dados, endereços e forma de pagamento</p>
+      </div>
+      <div class="topo-acoes">
+        <button class="sacola-btn" type="button" data-abrir-sacola aria-controls="sacola"><svg class="icone" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg><span class="sacola-rotulo">Sacola</span><span class="sacola-qtd" data-sacola-qtd>0</span><span class="sacola-total" data-sacola-total>R$ 0,00</span></button>
+        <a href="conta.html" class="avatar" aria-label="Minha conta">RA</a>
+      </div>
+    </header>
+
+    <div class="grade-conta">
+      <div>
+        <section class="card" id="perfil"></section>
+
+        <section class="card">
+          <div class="secao-cabecalho">
+            <h2>Avisos</h2>
+          </div>
+          <label class="opcao"><input type="checkbox" data-aviso="saiuParaEntrega"> Me avisar quando o pedido sair para entrega</label>
+          <label class="opcao"><input type="checkbox" data-aviso="ofertasDaSemana"> Receber as ofertas da semana por e-mail</label>
+          <label class="opcao"><input type="checkbox" data-aviso="whatsapp"> Receber avisos também pelo WhatsApp</label>
+        </section>
+      </div>
+
+      <div>
+        <section class="card">
+          <div class="secao-cabecalho">
+            <h2>Endereços</h2>
+            <button class="btn btn-contorno btn-pequeno" type="button" data-em-breve>Adicionar endereço</button>
+          </div>
+          <div class="lista-enderecos" id="enderecos"></div>
+        </section>
+
+        <section class="card">
+          <div class="secao-cabecalho">
+            <h2>Forma de pagamento</h2>
+          </div>
+          <div class="lista-pagamentos" id="pagamentos"></div>
+        </section>
+
+        <section class="card sair-card">
+          <h2>Sair da conta</h2>
+          <p class="texto-suave">Para entrar de novo, basta o código que mandamos por SMS.</p>
+          <button class="btn btn-perigo" type="button" id="btn-sair">Sair da conta</button>
+        </section>
+      </div>
+    </div>
+  </main>
+</div>
+
+<script src="js/dados.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

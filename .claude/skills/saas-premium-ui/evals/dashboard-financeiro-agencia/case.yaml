@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: dashboard-financeiro-agencia
+expected_outcome: |
+  Um arquivo HTML único com o dashboard financeiro de uma agência, com cara de produto premium:
+  tokens de cor consistentes, tipografia de produto, KPIs com contexto, gráficos reestilizados,
+  dados realistas em pt-BR (R$ 1.234,56) e uma lista acionável de inadimplentes.

@@ -1,0 +1,621 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- TROQUE: produto e direção -->
+<title>Produto · Direção A · Crônica</title>
+<!--
+  ============================================================================
+  PRANCHA DE DIREÇÃO VISUAL (modelo)
+
+  Para que serve: mostrar UMA direção visual para quem decide, em alta
+  fidelidade, com o conteúdo real do produto. Faça uma cópia por direção
+  (direcao-a.html, direcao-b.html, direcao-c.html) e mude tudo o que está
+  marcado com TROQUE. Veja references/redesign.md.
+
+  Como usar
+  1. Fontes: troque o <link> do Google Fonts e as variáveis --font-display e
+     --font-sans. Cada direção usa uma fonte DIFERENTE (o leigo percebe a
+     fonte antes de qualquer outra coisa).
+  2. Tokens: troque os VALORES do bloco "Tokens da direção" no :root e
+     mantenha os NOMES: eles seguem o contrato de tokens da skill. Se esta
+     direção for escolhida, esse bloco é copiado como está para a fundação do
+     app (com assets/base.css por cima); por isso nenhum componente usa hex
+     solto. Token novo que a direção precisar entra como extensão, com nome
+     de papel (--ticket, --highlight), e não como cor solta.
+  3. Conteúdo: nomes, preços, datas e fotos REAIS do produto. Nada de lorem,
+     "Fulano" ou números redondos. Fotos: troque --img em cada .photo por
+     url("...") (foto do próprio produto, ou banco livre como Wikimedia/Unsplash)
+     e apague a classe .photo--vazia.
+  4. Telas: 3 celulares (a tela de entrada, a mais usada e o "objeto-assinatura"
+     do produto) + 1 desktop da tela principal. Cada direção mostra as MESMAS
+     telas, para a comparação ser justa.
+  5. Capture: scripts/capturar.sh direcao-a.html -s desktop -a 3000
+     e olhe o PNG antes de mostrar (fonte carregou? foto apareceu?).
+
+  Produto B2B usado no computador: inverta a ênfase. Duplique o bloco
+  <section class="desk-wrap"> para mostrar 2 telas de desktop e deixe só 1
+  celular (apague dois <figure class="shot">).
+
+  Dependências: só Google Fonts e Phosphor Icons. Sem framework, sem build.
+  ============================================================================
+-->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<!-- TROQUE: par de fontes da direção (ver catálogo em references/direcoes-visuais.md) -->
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Geist:wght@400;500;600&display=swap" rel="stylesheet">
+<script src="https://unpkg.com/@phosphor-icons/web@2.1.1"></script>
+<style>
+:root{
+  color-scheme: light;
+
+  /* ---------- Tokens da direção (TROQUE os valores, mantenha os nomes) ----------
+     Os nomes seguem o contrato de tokens de references/direcoes-visuais.md,
+     o mesmo que assets/base.css e as receitas da skill leem. Se esta direção
+     for escolhida, este bloco é copiado como está para a fundação do app.
+     Os contrastes anotados são sobre o branco e, entre parênteses, sobre o
+     papel do ingresso (--ticket). */
+
+  /* Superfícies */
+  --bg:#FFFFFF;
+  --bg-subtle:#F7F4F0;          /* campos, áreas pressionadas */
+  --surface:#FFFFFF;
+  --surface-raised:#FFFFFF;
+  --surface-hover:rgba(33,26,22,.04);
+  --surface-active:rgba(33,26,22,.07);
+  --border:rgba(33,26,22,.10);         /* hairline */
+  --border-strong:rgba(33,26,22,.22);  /* contorno do botão secundário, campos */
+
+  /* Texto: três níveis, todos AA (consumidor lê metadado em pé, no sol) */
+  --text:#211A16;               /* 17,2:1 (14,9) */
+  --text-secondary:#5A4F47;     /* 7,9:1 (6,9) */
+  --text-tertiary:#6F655D;      /* 5,7:1 (4,9) */
+
+  /* Cor com função: accent só na ação primária e no item ativo */
+  --accent:#B3452B;             /* branco sobre ele = 5,5:1 */
+  --accent-hover:#9E3B24;
+  --accent-fg:#FFFFFF;
+  --accent-text:#963A22;        /* accent como texto: 7,2:1 */
+  --accent-subtle:rgba(179,69,43,.09);
+  --ring:rgba(179,69,43,.45);
+
+  /* Estados (o perigo fica frio, longe da brasa do accent) */
+  --success:#4F6B2A;  --success-subtle:#EDF0EA;   /* 6,1:1 (5,3) */
+  --warning:#8A5A00;  --warning-subtle:#FDF3DC;
+  --danger:#9B1C3F;   --danger-subtle:#FBEAEF;
+  --info:#2F5DA8;     --info-subtle:#EAF0FA;
+  --chart-1:#B3452B; --chart-2:#4F6B2A; --chart-3:#C8902E; --chart-4:#5A6B8C; --chart-5:#B5ABA0;
+
+  /* Tipografia */
+  --font-display:"Newsreader", Georgia, "Times New Roman", serif;
+  --font-sans:"Geist", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono:ui-monospace, "SF Mono", Menlo, monospace;
+
+  /* Forma */
+  --radius-sm:8px;   /* campos, miniaturas */
+  --radius-md:12px;  /* botões, fotos */
+  --radius-lg:18px;  /* ingresso, folhas */
+  --radius-xl:24px;  /* modais */
+  --shadow-xs:0 0 0 1px var(--border);
+  --shadow-sm:0 0 0 1px var(--border);
+  --shadow-md:0 0 0 1px var(--border), 0 16px 40px -20px rgba(33,26,22,.30);
+  --shadow-lg:0 0 0 1px var(--border), 0 28px 64px -24px rgba(33,26,22,.36);
+
+  /* Movimento */
+  --ease-out:cubic-bezier(.16,1,.3,1);
+  --ease-in-out:cubic-bezier(.65,0,.35,1);
+  --dur-1:120ms; --dur-2:180ms; --dur-3:260ms;
+
+  /* Extensões de consumidor (mesmos nomes de direcoes-visuais.md) */
+  --on-photo:#FFFFFF;
+  --on-photo-secondary:rgba(255,255,255,.88);
+  --scrim:linear-gradient(180deg, rgba(25,18,14,0) 30%, rgba(25,18,14,.22) 55%, rgba(25,18,14,.70) 100%);
+  --scrim-top:linear-gradient(180deg, rgba(25,18,14,.40) 0%, rgba(25,18,14,0) 100%);
+  --ticket:#F4EEE6;             /* papel do objeto-assinatura (aqui, a reserva) */
+  --perf:rgba(33,26,22,.28);    /* furos da perfuração */
+  --text-meta:13px; --text-small:14px; --text-ui:15px; --text-body:16px;
+  --h-sm:36px; --h-md:44px; --h-lg:52px;
+  --gutter:20px; --nav-h:60px; --top-h:72px;
+
+  /* Vidro das camadas que flutuam (mesmos nomes de assets/vidro.css) */
+  --glass-bg:rgba(255,255,255,.86);
+  --glass-bg-bar:rgba(255,255,255,.92);
+
+  /* Fotos: placeholders quentes até entrar a foto real (TROQUE por url("...")) */
+  --img-1:linear-gradient(140deg,#C9A27E,#8E5B3A 60%,#5B3424);
+  --img-2:linear-gradient(160deg,#D8C3A5,#A98A63 55%,#6E5236);
+  --img-3:linear-gradient(130deg,#B9C2A0,#7D8A5C 55%,#4E5A35);
+  --img-4:linear-gradient(150deg,#E2CDB6,#B78F6A 60%,#7A5338);
+
+  /* ---------- Prancha (neutra, não muda entre direções; não vai para o app) ---------- */
+  --board:#ECEAE6;
+  --phone-r:52px;
+}
+
+/* ---------- Base ---------- */
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-rendering:optimizeLegibility}
+body{background:var(--board);color:var(--text);font:400 var(--text-body)/1.5 var(--font-sans);letter-spacing:-.006em;min-width:1376px}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+ul,ol{list-style:none}
+::selection{background:var(--accent-subtle)}
+:focus-visible{outline:2px solid var(--ring);outline-offset:2px;border-radius:6px}
+.num{font-variant-numeric:tabular-nums}
+
+/* Peças comuns da direção */
+.wm{font:500 24px/1 var(--font-display);letter-spacing:-.02em;white-space:nowrap}
+.wm i{font-style:italic;font-weight:400;color:var(--accent)}
+.eyebrow{display:flex;align-items:center;gap:8px;font:500 13px/18px var(--font-sans);color:var(--text-secondary)}
+.dot{width:6px;height:6px;border-radius:50%;background:var(--accent);flex:none}
+.photo{position:relative;overflow:hidden;border-radius:var(--radius-md);background:var(--img) var(--pos,50% 50%)/cover no-repeat}
+.photo--vazia::after{content:"foto real aqui";position:absolute;right:10px;bottom:10px;padding:3px 7px;border-radius:6px;
+  font:500 11px/1.2 ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.02em;color:rgba(255,255,255,.92);background:rgba(0,0,0,.22)}
+.dish .photo--vazia::after,.d-row .photo--vazia::after{display:none} /* miniaturas: sem etiqueta */
+.avatar{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:var(--bg-subtle);box-shadow:inset 0 0 0 1px var(--border);font:600 14px/1 var(--font-sans)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:var(--h-lg);padding:0 22px;border-radius:var(--radius-md);
+  font:600 16px/1 var(--font-sans);letter-spacing:-.01em;white-space:nowrap;transition:background-color var(--dur-1) var(--ease-out)}
+.btn i{font-size:18px}
+.btn-primary{background:var(--accent);color:var(--accent-fg);box-shadow:inset 0 1px 0 rgba(255,255,255,.14)}
+.btn-primary:hover{background:var(--accent-hover)}
+.btn-ghost{box-shadow:inset 0 0 0 1px var(--border-strong)}
+.btn-ghost:hover{background:var(--bg-subtle)}
+.btn-block{display:flex;width:100%}
+.chip{display:inline-flex;align-items:center;height:36px;padding:0 14px;border-radius:999px;font:500 15px/1 var(--font-sans);
+  box-shadow:inset 0 0 0 1px var(--border-strong);white-space:nowrap}
+.chip.on{background:var(--text);color:var(--bg);box-shadow:none}
+
+/* ============================================================
+   PRANCHA
+   ============================================================ */
+.board{width:1376px;margin:0 auto;padding:72px 48px 96px}
+
+.intro{display:grid;grid-template-columns:1fr 520px;gap:72px;align-items:end;padding-bottom:48px;border-bottom:1px solid var(--border-strong)}
+.kicker{display:flex;align-items:center;gap:12px;font:500 13px/1 var(--font-sans);letter-spacing:.08em;text-transform:uppercase;color:var(--text-tertiary)}
+.kicker .rule{width:24px;height:1px;background:var(--border-strong)}
+.intro h1{font:400 156px/.88 var(--font-display);letter-spacing:-.04em;margin:28px 0 28px -6px}
+.concept{font-size:21px;line-height:31px;letter-spacing:-.012em;color:var(--text-secondary);max-width:620px}
+.concept strong{color:var(--text);font-weight:500}
+
+.spec{display:grid;gap:28px}
+.spec h3{font:500 12px/1 var(--font-sans);letter-spacing:.08em;text-transform:uppercase;color:var(--text-tertiary);margin-bottom:12px}
+.typeset{border-top:1px solid var(--border)}
+.typeset div{display:grid;grid-template-columns:72px 1fr;align-items:center;gap:16px;padding:12px 0;border-bottom:1px solid var(--border)}
+.typeset .aa{font-size:44px;line-height:1}
+.typeset .aa.display{font-family:var(--font-display);letter-spacing:-.02em}
+.typeset .aa.sans{font-family:var(--font-sans);font-weight:500;letter-spacing:-.04em;font-size:40px}
+.typeset b{display:block;font-weight:600;font-size:15px;line-height:20px}
+.typeset span{font-size:14px;line-height:20px;color:var(--text-secondary)}
+.swatches{display:grid;grid-template-columns:repeat(5,1fr);border-top:1px solid var(--border);border-bottom:1px solid var(--border)}
+.swatches div{padding:12px 12px 12px 0;display:grid;gap:6px;align-content:start}
+.swatches div + div{padding-left:12px;border-left:1px solid var(--border)}
+.swatches i{display:block;height:28px;border-radius:6px;background:var(--c);box-shadow:inset 0 0 0 1px var(--border)}
+.swatches b{font-size:14px;line-height:18px;font-weight:600;margin-top:4px}
+.swatches span{font-size:13px;line-height:17px;color:var(--text-secondary)}
+.lang{display:grid;grid-template-columns:repeat(2,1fr);border-top:1px solid var(--border)}
+.lang div{padding:10px 0;border-bottom:1px solid var(--border)}
+.lang div:nth-child(even){padding-left:16px;border-left:1px solid var(--border)}
+.lang dt{font-size:13px;line-height:18px;color:var(--text-tertiary)}
+.lang dd{font-size:14px;line-height:20px;font-weight:500}
+
+.section-title{display:flex;align-items:baseline;justify-content:space-between;margin:64px 0 28px}
+.section-title h2{font:400 40px/1 var(--font-display);letter-spacing:-.02em}
+.section-title p{font-size:15px;color:var(--text-secondary)}
+
+.shots{display:flex;justify-content:space-between;align-items:flex-start}
+.label{display:grid;grid-template-columns:auto 1fr;column-gap:12px;align-items:baseline;margin-bottom:20px;max-width:390px}
+.label .n{font:italic 400 28px/1 var(--font-display);color:var(--text-tertiary)}
+.label .t{font:600 16px/22px var(--font-sans);letter-spacing:-.01em}
+.label .d{grid-column:2;font-size:14px;line-height:20px;color:var(--text-secondary);margin-top:2px}
+
+.foot{margin-top:64px;padding-top:20px;border-top:1px solid var(--border-strong);display:flex;justify-content:space-between;font-size:14px;color:var(--text-tertiary)}
+
+/* ============================================================
+   CELULAR · 390 × 844
+   ============================================================ */
+.phone{position:relative;width:390px;height:844px;border-radius:var(--phone-r);overflow:hidden;background:var(--bg);isolation:isolate;
+  box-shadow:0 0 0 1px rgba(0,0,0,.06),0 2px 4px rgba(0,0,0,.04),0 40px 80px -40px rgba(40,24,14,.38)}
+.screen{position:absolute;inset:0;overflow:hidden}
+.sbar{position:absolute;inset:0 0 auto 0;height:54px;padding:19px 28px 0 38px;display:flex;justify-content:space-between;align-items:flex-start;
+  font:600 16px/1 var(--font-sans);color:var(--text);z-index:20;pointer-events:none}
+.sbar .sys{display:flex;align-items:center;gap:6px;font-size:17px}
+.sbar .sys .ph-battery-full{font-size:24px;margin-top:-1px}
+.sbar.on-photo{color:var(--on-photo)}
+.tabbar{position:absolute;inset:auto 0 0 0;height:86px;padding:0 12px;background:var(--glass-bg-bar); /* 86 = --nav-h + área segura */
+  
+  -webkit-backdrop-filter:saturate(1.6) blur(18px);backdrop-filter:saturate(1.6) blur(18px);box-shadow:inset 0 1px 0 var(--border);
+  display:grid;grid-template-columns:repeat(4,1fr);z-index:20}
+.tab{display:flex;flex-direction:column;align-items:center;gap:4px;padding-top:11px;font:500 13px/16px var(--font-sans);color:var(--text-tertiary)}
+.tab i{font-size:24px;line-height:1}
+.tab[aria-current="page"]{color:var(--text);font-weight:600}
+.tab[aria-current="page"] i{color:var(--accent)}
+.homebar{position:absolute;bottom:8px;left:50%;width:136px;height:5px;margin-left:-68px;border-radius:3px;background:var(--text);z-index:21}
+
+/* 1 · Início */
+.m-head{height:56px;margin-top:54px;padding:0 20px;display:flex;align-items:center;justify-content:space-between}
+.m-hello{padding:12px 20px 0}
+.m-hello h1{font:400 44px/1 var(--font-display);letter-spacing:-.03em;margin-top:10px}
+.m-hello h1 em{font-style:italic;color:var(--text-secondary)}
+.m-search{display:grid;grid-template-columns:1.2fr 1fr .9fr;margin:20px 20px 0;border-radius:var(--radius-md);box-shadow:inset 0 0 0 1px var(--border-strong)}
+.m-search div{padding:9px 12px 10px}
+.m-search div + div{box-shadow:inset 1px 0 0 var(--border)}
+.m-search dt{font-size:12px;line-height:16px;color:var(--text-tertiary)}
+.m-search dd{font:600 15px/20px var(--font-sans);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.m-list{padding:20px 20px 0;display:grid;gap:24px}
+.r-card .photo{height:208px}
+.r-card .row{display:flex;justify-content:space-between;align-items:baseline;margin-top:12px}
+.r-card h2{font:500 22px/26px var(--font-display);letter-spacing:-.015em}
+.r-card .rate{display:flex;align-items:center;gap:4px;font:600 14px/1 var(--font-sans)}
+.r-card .rate i{color:var(--accent);font-size:14px}
+.r-card .meta{font-size:14px;line-height:20px;color:var(--text-secondary);margin-top:2px}
+.r-card .times{display:flex;gap:8px;margin-top:12px}
+
+/* 2 · Detalhe */
+.hero{position:relative;height:404px}
+.hero .photo{position:absolute;inset:0;border-radius:0}
+.hero .photo::before{content:"";position:absolute;inset:0;background:var(--scrim)}
+.hero .top{position:absolute;inset:0 0 auto 0;height:120px;background:var(--scrim-top)}
+.hero .acts{position:absolute;top:62px;left:16px;right:16px;display:flex;justify-content:space-between;z-index:2}
+.hero .acts span{display:flex;gap:8px}
+.icon-btn{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font-size:19px;color:var(--text);
+  background:var(--glass-bg);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
+.hero .cap{position:absolute;left:20px;right:20px;bottom:22px;color:var(--on-photo);z-index:2}
+.hero .cap p{font-size:14px;line-height:20px;opacity:.9}
+.hero .cap h1{font:400 48px/1 var(--font-display);letter-spacing:-.03em;margin:6px 0 8px}
+.facts{display:grid;grid-template-columns:repeat(3,1fr);margin:0 20px;border-bottom:1px solid var(--border)}
+.facts div{padding:14px 0}
+.facts div + div{padding-left:14px;box-shadow:inset 1px 0 0 var(--border)}
+.facts b{display:block;font:500 22px/1 var(--font-display);letter-spacing:-.01em}
+.facts span{font-size:13px;line-height:18px;color:var(--text-tertiary)}
+.blk{padding:18px 20px 0}
+.blk h3{font:600 16px/22px var(--font-sans);letter-spacing:-.01em;display:flex;justify-content:space-between;align-items:baseline}
+.blk h3 a{font-weight:500;font-size:14px;color:var(--text-secondary)}
+.blk .times{display:flex;gap:8px;margin-top:12px}
+.dish{display:grid;grid-template-columns:56px 1fr auto;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--border)}
+.dish .photo{width:56px;height:56px;border-radius:var(--radius-sm)}
+.dish b{display:block;font-weight:600;font-size:15px;line-height:20px}
+.dish span{font-size:14px;line-height:20px;color:var(--text-secondary)}
+.dish em{font-style:normal;font-weight:500;font-size:15px}
+.sticky{position:absolute;left:0;right:0;bottom:0;padding:12px 20px 34px;background:var(--glass-bg-bar);box-shadow:inset 0 1px 0 var(--border);z-index:20;
+  -webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px)}
+
+/* 3 · Objeto-assinatura (a reserva como ingresso) */
+.bar{height:56px;margin-top:54px;padding:0 12px;display:flex;align-items:center;justify-content:space-between;font:600 16px/1 var(--font-sans)}
+.bar .icon-btn{background:none}
+.ok{display:flex;align-items:center;gap:8px;margin:8px 20px 0;color:var(--success);font:600 14px/20px var(--font-sans)}
+.ok i{font-size:20px}
+.ticket{position:relative;margin:14px 20px 0;border-radius:var(--radius-lg);background:var(--ticket);overflow:hidden}
+.ticket .photo{height:132px;border-radius:0}
+.ticket .body{padding:18px 20px 16px}
+.ticket h1{font:400 34px/1.05 var(--font-display);letter-spacing:-.025em}
+.ticket .where{font-size:14px;line-height:20px;color:var(--text-secondary);margin-top:4px}
+.fields{display:grid;grid-template-columns:1.1fr .8fr .9fr;margin-top:16px;padding-top:12px;border-top:1px solid var(--border)}
+.fields div + div{padding-left:12px}
+.fields dt{font-size:12px;line-height:16px;letter-spacing:.04em;text-transform:uppercase;color:var(--text-tertiary)}
+.fields dd{font:600 16px/22px var(--font-sans);margin-top:4px;white-space:nowrap}
+.perf{position:relative;height:24px}
+.perf::before{content:"";position:absolute;left:20px;right:20px;top:11px;border-top:2px dotted var(--perf)}
+.perf::after,.perf b::after{content:"";position:absolute;top:0;width:24px;height:24px;border-radius:50%;background:var(--bg)}
+.perf::after{left:-12px}
+.perf b::after{right:-12px}
+.stub{display:flex;align-items:center;justify-content:space-between;padding:6px 20px 18px}
+.stub dt{font-size:12px;line-height:16px;letter-spacing:.04em;text-transform:uppercase;color:var(--text-tertiary)}
+.stub dd{font:600 22px/28px var(--font-sans);letter-spacing:.08em;margin-top:2px}
+.stub .bars{width:112px;height:44px;background:repeating-linear-gradient(90deg,var(--text) 0 2px,transparent 2px 4px,var(--text) 4px 5px,transparent 5px 8px,var(--text) 8px 11px,transparent 11px 13px)}
+.t-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:16px 20px 0}
+.t-actions .btn{height:48px;font-size:15px;padding:0 12px}
+.t-help{font-size:13px;line-height:18px;color:var(--text-tertiary);text-align:center;margin-top:12px;padding:0 20px}
+.t-more{margin:14px 20px 0;border-top:1px solid var(--border)}
+.t-more a{display:flex;align-items:center;justify-content:space-between;height:48px;border-bottom:1px solid var(--border);font:500 15px/1 var(--font-sans)}
+.t-more i{color:var(--text-tertiary);font-size:16px}
+
+/* ============================================================
+   DESKTOP · 1280 × 800
+   ============================================================ */
+.desk{position:relative;width:1280px;height:800px;border-radius:16px;overflow:hidden;background:var(--bg);
+  box-shadow:0 0 0 1px rgba(0,0,0,.06),0 2px 4px rgba(0,0,0,.04),0 48px 96px -48px rgba(40,24,14,.38)}
+.d-top{height:72px;display:flex;align-items:center;padding:0 40px;box-shadow:inset 0 -1px 0 var(--border)}
+.d-top .wm{font-size:27px}
+.d-nav{display:flex;gap:32px;height:72px;margin-left:56px}
+.d-nav a{position:relative;display:flex;align-items:center;font:500 15px/1 var(--font-sans);color:var(--text-secondary)}
+.d-nav a[aria-current="page"]{color:var(--text);font-weight:600}
+.d-nav a[aria-current="page"]::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;background:var(--accent)}
+.d-right{margin-left:auto;display:flex;align-items:center;gap:16px}
+.d-find{width:300px;height:40px;display:flex;text-align:left;align-items:center;gap:10px;padding:0 6px 0 14px;border-radius:var(--radius-sm);background:var(--bg-subtle);font-size:15px;color:var(--text-tertiary)}
+.d-find i{font-size:18px;color:var(--text-secondary)}
+.d-find kbd{margin-left:auto;height:24px;padding:0 6px;display:grid;place-items:center;border-radius:6px;background:var(--surface);box-shadow:inset 0 0 0 1px var(--border);font:500 12px/1 var(--font-sans);color:var(--text-tertiary)}
+.d-user{display:flex;align-items:center;gap:10px;font:500 15px/1 var(--font-sans)}
+.d-user i{font-size:14px;color:var(--text-tertiary)}
+
+.d-hero{display:grid;grid-template-columns:440px 1fr;gap:56px;padding:40px 40px 0}
+.d-hero > div:first-child{height:452px;display:flex;flex-direction:column;justify-content:space-between}
+.d-hero h1{font:400 84px/.92 var(--font-display);letter-spacing:-.035em;margin:16px 0 0 -3px}
+.d-hero h1 em{font-style:italic;color:var(--text-secondary)}
+.d-hero .lead{font-size:18px;line-height:28px;color:var(--text-secondary);max-width:380px}
+.d-search{display:grid;grid-template-columns:1fr auto;align-items:center;border-radius:var(--radius-md);box-shadow:inset 0 0 0 1px var(--border-strong)}
+.d-fields{display:grid;grid-template-columns:1.2fr 1fr .9fr}
+.d-fields div{padding:10px 14px}
+.d-fields div + div{box-shadow:inset 1px 0 0 var(--border)}
+.d-search dt{font-size:12px;line-height:16px;color:var(--text-tertiary)}
+.d-search dd{font:600 15px/20px var(--font-sans);white-space:nowrap}
+.d-search .btn{height:44px;margin:0 6px;padding:0 16px}
+.d-photo{height:452px}
+.d-row{position:absolute;left:40px;right:40px;bottom:32px;display:grid;grid-template-columns:repeat(3,1fr);gap:24px;padding-top:24px;border-top:1px solid var(--border)}
+.d-row a{display:grid;grid-template-columns:96px 1fr;gap:16px;align-items:center}
+.d-row .photo{height:96px;border-radius:var(--radius-sm)}
+.d-row h3{font:500 21px/26px var(--font-display);letter-spacing:-.012em}
+.d-row p{font-size:14px;line-height:20px;color:var(--text-secondary)}
+.d-row .times{display:flex;gap:6px;margin-top:8px}
+.d-row .chip{height:30px;padding:0 10px;font-size:14px}
+</style>
+</head>
+<body>
+<main class="board">
+
+  <!-- ===================== Cabeçalho da prancha ===================== -->
+  <header class="intro">
+    <div>
+      <!-- TROQUE: produto · letra da direção -->
+      <p class="kicker"><span>Mesa Posta</span><span class="rule"></span><span>Direção visual A de 3</span></p>
+      <!-- TROQUE: nome da direção (uma palavra que dê para lembrar) -->
+      <h1>Crônica</h1>
+      <!-- TROQUE: o conceito em UMA frase; negrito nas 2–3 decisões que o leigo vai ver -->
+      <p class="concept">O prato conduz e a tipografia faz o resto: <strong>fotos grandes, títulos em serifa, linhas finas no lugar de cartões</strong> e a reserva entregue <strong>como um ingresso de papel</strong>.</p>
+    </div>
+
+    <div class="spec">
+      <div>
+        <h3>Tipografia</h3>
+        <!-- TROQUE: nomes e papéis das fontes -->
+        <div class="typeset">
+          <div><span class="aa display">Aa</span><p><b>Newsreader</b><span>Nomes de lugares, títulos e números de destaque</span></p></div>
+          <div><span class="aa sans">Aa</span><p><b>Geist</b><span>Toda a interface · corpo de 15 a 16px</span></p></div>
+        </div>
+      </div>
+      <div>
+        <h3>Cor com função</h3>
+        <!-- TROQUE: 5 cores, cada uma com o papel dela (não "primária/secundária") -->
+        <div class="swatches">
+          <div><i style="--c:var(--text)"></i><b>Tinta</b><span>Texto</span></div>
+          <div><i style="--c:var(--accent)"></i><b>Brasa</b><span>Ação e ativo</span></div>
+          <div><i style="--c:var(--success)"></i><b>Oliva</b><span>Confirmado</span></div>
+          <div><i style="--c:var(--ticket)"></i><b>Papel</b><span>Ingresso</span></div>
+          <div><i style="--c:var(--bg-subtle)"></i><b>Areia</b><span>Campos</span></div>
+        </div>
+      </div>
+      <div>
+        <h3>Linguagem</h3>
+        <!-- TROQUE: o que muda de uma direção para outra (é aqui que elas precisam divergir) -->
+        <dl class="lang">
+          <div><dt>Superfície</dt><dd>Linhas finas, sem sombra</dd></div>
+          <div><dt>Navegação</dt><dd>Abas embaixo · topo no desktop</dd></div>
+          <div><dt>Forma</dt><dd>Raios de 8 a 18px</dd></div>
+          <div><dt>Assinatura</dt><dd>Reserva como ingresso</dd></div>
+        </dl>
+      </div>
+    </div>
+  </header>
+
+  <!-- ===================== Celular ===================== -->
+  <div class="section-title">
+    <h2>No celular</h2>
+    <!-- TROQUE: contexto de uso real -->
+    <p>390 × 844 · decidido em pé, na calçada, com uma mão</p>
+  </div>
+
+  <section class="shots">
+
+    <!-- 1 · Tela de entrada -->
+    <figure class="shot">
+      <figcaption class="label">
+        <span class="n">1</span><span class="t">Início</span>
+        <span class="d">Onde jantar hoje, perto de você. Uma ação: escolher um horário.</span>
+      </figcaption>
+      <div class="phone">
+        <div class="screen">
+          <div class="sbar"><span class="num">9:41</span><span class="sys"><i class="ph-fill ph-cell-signal-full"></i><i class="ph-fill ph-wifi-high"></i><i class="ph-fill ph-battery-full"></i></span></div>
+          <header class="m-head">
+            <span class="wm">Mesa <i>Posta</i></span>
+            <span class="avatar" role="img" aria-label="Perfil de Renata">R</span>
+          </header>
+          <!-- TROQUE: conteúdo real da tela de entrada -->
+          <section class="m-hello">
+            <p class="eyebrow"><span class="dot"></span>Pinheiros · São Paulo</p>
+            <h1>Onde jantar<br><em>hoje à noite</em></h1>
+          </section>
+          <dl class="m-search">
+            <div><dt>Onde</dt><dd>Pinheiros</dd></div>
+            <div><dt>Quando</dt><dd>Hoje, 20h</dd></div>
+            <div><dt>Quem</dt><dd>2 pessoas</dd></div>
+          </dl>
+          <div class="m-list">
+            <a class="r-card" href="#">
+              <div class="photo photo--vazia" style="--img:var(--img-1)"></div>
+              <div class="row"><h2>Tasca da Esquina</h2><span class="rate num"><i class="ph-fill ph-star"></i>4,8</span></div>
+              <p class="meta">Portuguesa · R$ 120 por pessoa · 600 m</p>
+              <div class="times num"><span class="chip">19h30</span><span class="chip on">20h</span><span class="chip">20h45</span></div>
+            </a>
+            <a class="r-card" href="#">
+              <div class="photo photo--vazia" style="--img:var(--img-2)"></div>
+              <div class="row"><h2>Casa Jacarandá</h2><span class="rate num"><i class="ph-fill ph-star"></i>4,6</span></div>
+            </a>
+          </div>
+          <nav class="tabbar" aria-label="Navegação principal">
+            <a class="tab" href="#" aria-current="page"><i class="ph-fill ph-house"></i>Início</a>
+            <a class="tab" href="#"><i class="ph ph-magnifying-glass"></i>Buscar</a>
+            <a class="tab" href="#"><i class="ph ph-ticket"></i>Reservas</a>
+            <a class="tab" href="#"><i class="ph ph-user-circle"></i>Perfil</a>
+          </nav>
+          <span class="homebar"></span>
+        </div>
+      </div>
+    </figure>
+
+    <!-- 2 · Tela mais usada (detalhe) -->
+    <figure class="shot">
+      <figcaption class="label">
+        <span class="n">2</span><span class="t">Restaurante</span>
+        <span class="d">Decidir em segundos: preço, distância, horários livres e o que pedir.</span>
+      </figcaption>
+      <div class="phone">
+        <div class="screen">
+          <div class="sbar on-photo"><span class="num">9:41</span><span class="sys"><i class="ph-fill ph-cell-signal-full"></i><i class="ph-fill ph-wifi-high"></i><i class="ph-fill ph-battery-full"></i></span></div>
+          <!-- TROQUE: foto e dados reais do item -->
+          <section class="hero">
+            <div class="photo photo--vazia" style="--img:var(--img-1)"></div>
+            <div class="top"></div>
+            <div class="acts">
+              <a class="icon-btn" href="#" aria-label="Voltar"><i class="ph ph-arrow-left"></i></a>
+              <span><a class="icon-btn" href="#" aria-label="Compartilhar"><i class="ph ph-export"></i></a><a class="icon-btn" href="#" aria-label="Salvar"><i class="ph ph-heart"></i></a></span>
+            </div>
+            <div class="cap">
+              <p>Portuguesa · Rua dos Pinheiros, 1.207</p>
+              <h1>Tasca da Esquina</h1>
+            </div>
+          </section>
+          <div class="facts num">
+            <div><b>4,8</b><span>312 avaliações</span></div>
+            <div><b>R$ 120</b><span>por pessoa</span></div>
+            <div><b>600 m</b><span>8 min a pé</span></div>
+          </div>
+          <section class="blk">
+            <h3>Horários livres hoje</h3>
+            <div class="times num"><span class="chip">19h30</span><span class="chip on">20h</span><span class="chip">20h45</span><span class="chip">21h30</span></div>
+          </section>
+          <section class="blk">
+            <h3>Do cardápio <a href="#">Ver tudo</a></h3>
+            <div class="dish"><div class="photo photo--vazia" style="--img:var(--img-4)"></div><div><b>Bacalhau à Brás</b><span>Batata palha, ovo e azeitona</span></div><em class="num">R$ 89</em></div>
+            <div class="dish"><div class="photo photo--vazia" style="--img:var(--img-3)"></div><div><b>Polvo à lagareiro</b><span>Batatas ao murro e alho</span></div><em class="num">R$ 118</em></div>
+          </section>
+          <div class="sticky"><a class="btn btn-primary btn-block" href="#">Reservar para 2 · 20h</a></div>
+          <span class="homebar"></span>
+        </div>
+      </div>
+    </figure>
+
+    <!-- 3 · Objeto-assinatura (o momento que só este produto tem) -->
+    <figure class="shot">
+      <figcaption class="label">
+        <span class="n">3</span><span class="t">Reserva confirmada</span>
+        <span class="d">Um ingresso pronto para mostrar na porta: quando, quantos e o código.</span>
+      </figcaption>
+      <div class="phone">
+        <div class="screen">
+          <div class="sbar"><span class="num">9:41</span><span class="sys"><i class="ph-fill ph-cell-signal-full"></i><i class="ph-fill ph-wifi-high"></i><i class="ph-fill ph-battery-full"></i></span></div>
+          <header class="bar">
+            <a class="icon-btn" href="#" aria-label="Voltar"><i class="ph ph-arrow-left"></i></a>
+            <span>Sua reserva</span>
+            <a class="icon-btn" href="#" aria-label="Compartilhar"><i class="ph ph-export"></i></a>
+          </header>
+          <p class="ok"><i class="ph-fill ph-check-circle"></i>Confirmada pelo restaurante</p>
+          <!-- TROQUE: o objeto-assinatura do seu produto (ingresso, recibo, cupom, contrato, pedido…) -->
+          <article class="ticket">
+            <div class="photo photo--vazia" style="--img:var(--img-1);--pos:50% 30%"></div>
+            <div class="body">
+              <h1>Tasca da Esquina</h1>
+              <p class="where">Rua dos Pinheiros, 1.207 · Pinheiros</p>
+              <dl class="fields num">
+                <div><dt>Data</dt><dd>Sex, 31 out</dd></div>
+                <div><dt>Hora</dt><dd>20h</dd></div>
+                <div><dt>Mesa</dt><dd>2 pessoas</dd></div>
+              </dl>
+            </div>
+            <div class="perf"><b></b></div>
+            <div class="stub">
+              <dl><div><dt>Código</dt><dd class="num">MP-4821</dd></div></dl>
+              <span class="bars" aria-hidden="true"></span>
+            </div>
+          </article>
+          <div class="t-actions">
+            <a class="btn btn-ghost" href="#"><i class="ph ph-navigation-arrow"></i>Como chegar</a>
+            <a class="btn btn-ghost" href="#"><i class="ph ph-calendar-plus"></i>Agenda</a>
+          </div>
+          <p class="t-help">Tolerância de 15 minutos. Cancelamento grátis até as 18h.</p>
+          <ul class="t-more">
+            <li><a href="#">Alterar horário ou pessoas<i class="ph ph-caret-right"></i></a></li>
+            <li><a href="#">Cancelar reserva<i class="ph ph-caret-right"></i></a></li>
+          </ul>
+          <nav class="tabbar" aria-label="Navegação principal">
+            <a class="tab" href="#"><i class="ph ph-house"></i>Início</a>
+            <a class="tab" href="#"><i class="ph ph-magnifying-glass"></i>Buscar</a>
+            <a class="tab" href="#" aria-current="page"><i class="ph-fill ph-ticket"></i>Reservas</a>
+            <a class="tab" href="#"><i class="ph ph-user-circle"></i>Perfil</a>
+          </nav>
+          <span class="homebar"></span>
+        </div>
+      </div>
+    </figure>
+  </section>
+
+  <!-- ===================== Desktop ===================== -->
+  <section class="desk-wrap">
+    <div class="section-title">
+      <h2>No computador</h2>
+      <!-- TROQUE: o que muda do celular para o desktop -->
+      <p>1280 × 800 · as abas sobem para o topo e a busca ganha a largura que o celular não tem</p>
+    </div>
+    <div class="label" style="max-width:none">
+      <span class="n">4</span><span class="t">Início no desktop</span>
+      <span class="d">Mesma hierarquia do celular: onde, quando e quem primeiro; a foto ocupa o lado direito.</span>
+    </div>
+
+    <div class="desk">
+      <header class="d-top">
+        <span class="wm">Mesa <i>Posta</i></span>
+        <nav class="d-nav" aria-label="Navegação principal">
+          <a href="#" aria-current="page">Início</a>
+          <a href="#">Buscar</a>
+          <a href="#">Reservas</a>
+        </nav>
+        <div class="d-right">
+          <button class="d-find" type="button"><i class="ph ph-magnifying-glass"></i>Restaurante, bairro ou prato<kbd>⌘K</kbd></button>
+          <span class="d-user"><span class="avatar">R</span>Renata<i class="ph ph-caret-down"></i></span>
+        </div>
+      </header>
+
+      <!-- TROQUE: a tela principal do produto no desktop -->
+      <section class="d-hero">
+        <div>
+          <div>
+            <p class="eyebrow"><span class="dot"></span>Pinheiros · São Paulo · <span class="num">48</span> mesas livres hoje</p>
+            <h1>Onde jantar<br><em>hoje à noite</em></h1>
+          </div>
+          <p class="lead">Restaurantes do bairro com horário livre agora. Reserve em dois toques e receba o ingresso no celular.</p>
+          <div class="d-search" role="search">
+            <dl class="d-fields">
+              <div><dt>Onde</dt><dd>Pinheiros</dd></div>
+              <div><dt>Quando</dt><dd class="num">Hoje, 20h</dd></div>
+              <div><dt>Quem</dt><dd class="num">2 pessoas</dd></div>
+            </dl>
+            <a class="btn btn-primary" href="#"><i class="ph ph-magnifying-glass"></i>Buscar</a>
+          </div>
+        </div>
+        <div class="photo d-photo photo--vazia" style="--img:var(--img-1)"></div>
+      </section>
+
+      <section class="d-row">
+        <a href="#">
+          <div class="photo photo--vazia" style="--img:var(--img-2)"></div>
+          <div><h3>Casa Jacarandá</h3><p class="num">Brasileira · R$ 95 · 1,2 km</p><div class="times num"><span class="chip">19h</span><span class="chip">21h15</span></div></div>
+        </a>
+        <a href="#">
+          <div class="photo photo--vazia" style="--img:var(--img-3)"></div>
+          <div><h3>Horta Miúda</h3><p class="num">Vegetariana · R$ 70 · 850 m</p><div class="times num"><span class="chip">20h30</span><span class="chip">21h</span></div></div>
+        </a>
+        <a href="#">
+          <div class="photo photo--vazia" style="--img:var(--img-4)"></div>
+          <div><h3>Bistrô Lumiar</h3><p class="num">Francesa · R$ 160 · 2,1 km</p><div class="times num"><span class="chip">19h45</span><span class="chip">22h</span></div></div>
+        </a>
+      </section>
+    </div>
+  </section>
+
+  <footer class="foot">
+    <!-- TROQUE: rodapé da prancha -->
+    <span>Direção A · Crônica</span>
+    <span>Protótipo de direção com conteúdo real. Não é o app final.</span>
+  </footer>
+</main>
+</body>
+</html>

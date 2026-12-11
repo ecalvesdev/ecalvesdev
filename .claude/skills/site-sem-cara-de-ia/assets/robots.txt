@@ -1,0 +1,7 @@
+# robots.txt · modelo da skill "site-sem-cara-de-ia"
+# Coloque na raiz do site publicado (junto do index.html) e troque o domínio.
+# Para gerar automático: python3 scripts/gerar_sitemap.py dist/ https://seudominio.com.br
+User-agent: *
+Allow: /
+
+Sitemap: https://[seudominio.com.br]/sitemap.xml

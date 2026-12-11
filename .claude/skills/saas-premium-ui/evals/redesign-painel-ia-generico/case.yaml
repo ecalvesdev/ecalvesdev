@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: redesign-painel-ia-generico
+expected_outcome: |
+  Um novo HTML que mantém as funcionalidades do painel.html original (criar post/carrossel, posts
+  recentes, uso de créditos, métricas, upgrade) mas remove os sinais de "cara de IA" (gradiente roxo,
+  emojis como ícone, "Welcome back", cards de KPI genéricos, lorem ipsum) e entrega um visual premium.

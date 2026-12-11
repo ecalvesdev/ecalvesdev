@@ -1,0 +1,37 @@
+schema_version: "1.1"
+name: redesign-projeto-multiarquivo-manual
+expected_outcome: |
+  Testa se a skill evita o redesign tímido num projeto de vários arquivos com manual de marca. A pasta é o
+  app da Feira em Casa, delivery de hortifruti da Vila Mariana (B2C, README diz que ~80% dos pedidos
+  vêm do celular): 4 páginas (index.html vitrine com ofertas e categorias, loja.html com busca e
+  filtro por categoria e botão de adicionar, pedidos.html com pedido em andamento em 4 etapas,
+  anteriores e "Repetir pedido", conta.html com perfil, endereços, pagamento, avisos e sair), CSS
+  compartilhado em css/base.css, css/componentes.css e css/paginas.css, JS em js/dados.js e js/app.js
+  (sacola com contador salva em localStorage, gaveta da sacola, menu do celular), logo em
+  assets/logo.svg e logo-branco.svg, um MANUAL-DA-MARCA.md que declara "Nunito em todos os textos,
+  peso 700 nos títulos" (sem proibir trocar), um HISTORICO.md com duas rodadas que só mexeram em
+  espaçamento, raio, sombra e tamanho de título ("continua com a mesma cara") e um README.
+  O projeto é competente, funciona e tem cara de template: Nunito carregada no head das 4 páginas,
+  sidebar verde com degradê que no celular vira gaveta aberta por hambúrguer, cards brancos com a
+  mesma sombra 0 10px 30px (inclusive card dentro de card), botões pílula, badges coloridos com
+  texto branco (laranja 2,7:1, verde 3,3:1, azul 3,7:1, vermelho 4,2:1), cinza #888 no texto
+  secundário (3,5:1), texto laranja no aviso de entrega grátis (2,7:1), laranja fora de oferta (ícone
+  de benefício, contador da sacola, etapa atual do pedido), hero em degradê com 3 cards de benefício
+  iguais, corpo de 14px, metadados de 12px (11px nas etapas), botões de 30 a 40px no celular e
+  produtos como quadrados coloridos com iniciais
+  (escolha documentada: sem fotos, para o caso não depender de rede; algumas iniciais brancas sobre
+  amarelo ficam ilegíveis). Pedidos e conta usam a mesma pilha de cards brancos da vitrine.
+  O pedido é curto, de um dono não designer, e só diz que nada mudou nas outras vezes.
+  Um bom resultado entende que precisa mudar a linguagem visual de verdade, não reorganizar: troca a
+  fonte da interface (Nunito pode ficar só no logo), muda pelo menos três camadas que um leigo
+  percebe (fonte, navegação, superfícies, miniaturas, layout da página inicial) nas 4 páginas, põe
+  essas mudanças no CSS compartilhado e no head de todas as páginas sem esquecer nenhuma, troca o
+  hambúrguer por abas inferiores sempre visíveis no celular, usa escala de consumidor (corpo de
+  15-16px, metadados de 13px, alvos de 44px, sem rolagem lateral em 390px), dá a pedidos e conta
+  layouts próprios, mantém logo, verde principal e laranja só em ofertas, mantém todas as
+  funcionalidades e os ganchos que o app.js usa, deixa toda classe estilizada e o texto com contraste
+  de 4,5:1, verifica as páginas de verdade e, na resposta, declara o contrato assumido (o que é
+  intocável e o que é negociável, inclusive por que trocou a fonte do manual), cita direções
+  alternativas e explica o antes e depois em linguagem simples.
+context:
+  scaffold_script: place-files.sh

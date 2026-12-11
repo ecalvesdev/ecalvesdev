@@ -1,0 +1,7 @@
+---
+type: llm
+focus: trace
+weight: 1
+---
+
+Comparando o original (descrito abaixo) com os arquivos entregues, pelo menos 3 destas camadas que um leigo percebe mudaram de fato no código, e cada camada contada vale em todas as páginas onde aparece: (a) a família da fonte, nas 4 páginas; (b) a forma da navegação, nas 4 páginas: a sidebar verde com degradê deixa de ser a navegação principal (por exemplo topo no desktop e abas embaixo no celular); (c) a linguagem de superfície, nas 4 páginas: os cards brancos com a mesma sombra 0 10px 30px, inclusive card dentro de card (cards de produto, de pedido e de endereço dentro de seções-card), dão lugar a linhas finas, superfícies tonais ou outra forma de agrupar; (d) as miniaturas dos produtos, na vitrine, na loja, nos pedidos e na sacola: deixam de ser quadrados coloridos com iniciais e viram foto com proporção fixa ou um fallback desenhado de propósito (por exemplo ícone ou ilustração por categoria sobre superfície tonal), com o mesmo tratamento em todos os produtos; trocar só a cor, o raio ou o tamanho dos quadrados com iniciais não conta; (e) o layout da página inicial: sai o hero em degradê com o círculo tracejado e a fileira de 3 cards de benefício iguais, e a página abre com outra estrutura. Ajustes de espaçamento, raio, sombra mais leve ou mais forte, tamanho de título e ordem de seções não contam, porque foi exatamente o que as rodadas 1 e 2 do HISTORICO.md fizeram.

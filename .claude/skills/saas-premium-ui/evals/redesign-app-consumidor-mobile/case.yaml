@@ -1,0 +1,18 @@
+schema_version: "1.1"
+name: redesign-app-consumidor-mobile
+expected_outcome: |
+  O app.html é competente e sem graça (sem emoji nem gradiente roxo): Montserrat em tudo por causa do
+  manual da marca, sidebar marinho, cartões brancos com a mesma sombra, botões em pílula, 4 cards de
+  estatística iguais, miniaturas cinza com iniciais, corpo de 14px, busca que no celular vira um botão
+  único com modal e o perfil misturado na home. Um comentário no CSS diz que 82% dos acessos vêm do
+  celular. O pedido não dá dicas: só diz que as rodadas anteriores mudaram pouco.
+  Um bom resultado trata o pedido como redesign de linguagem nova, e não como reorganização: troca a
+  fonte da interface (Montserrat pode ficar só no logotipo), muda pelo menos três coisas que um leigo
+  percebe (fonte, navegação, superfícies, imagem, layout da tela principal), desenha primeiro para o
+  celular (abas inferiores, corpo de 15-16px, alvos de 44px, busca com os campos visíveis), separa o
+  perfil numa área própria, desfaz os 4 cards iguais e dá às miniaturas foto ou um fallback desenhado.
+  Mantém os tons de azul e marinho e todas as funcionalidades. Como ninguém pode escolher a direção,
+  a resposta declara o contrato que assumiu, cita em uma frase as direções alternativas e explica o
+  antes e depois em linguagem simples.
+context:
+  scaffold_script: place-files.sh

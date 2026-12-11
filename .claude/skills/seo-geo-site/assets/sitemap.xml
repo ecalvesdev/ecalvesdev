@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- sitemap.xml — na raiz do domínio. Só as páginas que devem aparecer no Google.
+     Endereços exatamente iguais ao canonical de cada página (com ou sem barra no fim, sempre do mesmo jeito).
+     Páginas em subdomínio (lp.SEU-DOMINIO) podem entrar aqui se a propriedade do Search Console for do tipo Domínio. -->
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://SEU-DOMINIO.com.br/</loc><lastmod>2026-01-01</lastmod></url>
+  <url><loc>https://SEU-DOMINIO.com.br/sobre/</loc><lastmod>2026-01-01</lastmod></url>
+  <url><loc>https://SEU-DOMINIO.com.br/CURSO-OU-SERVICO/</loc><lastmod>2026-01-01</lastmod></url>
+</urlset>

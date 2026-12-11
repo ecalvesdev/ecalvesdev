@@ -1,0 +1,127 @@
+<!--
+  Aviso de cookies + Google Analytics 4 carregado SÓ depois do aceite
+  + eventos de conversão (clique no WhatsApp, telefone, e-mail e envio de formulário)
+  Skill "site-sem-cara-de-ia" · Upward Academy
+
+  Como usar:
+  1. Cole este bloco inteiro antes de </body>, em todas as páginas.
+  2. Troque G-XXXXXXXXXX pelo ID de medição do Google Analytics 4.
+  3. Ajuste as cores nas variáveis do <style> (ou use as da marca).
+  4. No rodapé, um link para a pessoa mudar de ideia:
+     <a href="#" data-cookies-abrir>Preferências de cookies</a>
+  5. No Analytics, marque clique_whatsapp, clique_telefone e envio_formulario
+     como "eventos principais" (Administrador → Eventos).
+  Para Microsoft Clarity ou Pixel do Meta, carregue-os dentro de carregarMedicao().
+-->
+<div id="aviso-cookies" class="aviso-cookies" role="dialog" aria-live="polite" aria-label="Aviso de cookies" hidden>
+  <p>
+    Usamos cookies para medir as visitas e melhorar o site. Você pode aceitar ou recusar.
+    Saiba mais na <a href="/politica-de-privacidade.html">Política de Privacidade</a>.
+  </p>
+  <div class="aviso-cookies__botoes">
+    <button type="button" class="aviso-cookies__recusar" data-cookies="recusar">Recusar</button>
+    <button type="button" class="aviso-cookies__aceitar" data-cookies="aceitar">Aceitar</button>
+  </div>
+</div>
+
+<style>
+  .aviso-cookies {
+    --ac-fundo: #ffffff;
+    --ac-texto: #1d1d1f;
+    --ac-marca: #1d1d1f; /* troque pela cor principal da marca */
+    position: fixed;
+    left: 16px;
+    right: 16px;
+    bottom: 16px;
+    z-index: 1000;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px 20px;
+    max-width: 760px;
+    margin-inline: auto;
+    padding: 16px 20px;
+    border-radius: 14px;
+    background: var(--ac-fundo);
+    color: var(--ac-texto);
+    box-shadow: 0 10px 40px rgb(0 0 0 / 0.18);
+    font: 15px/1.5 system-ui, -apple-system, 'Segoe UI', sans-serif;
+  }
+  .aviso-cookies[hidden] { display: none; }
+  .aviso-cookies p { flex: 1 1 280px; margin: 0; }
+  .aviso-cookies a { color: inherit; text-decoration: underline; }
+  .aviso-cookies__botoes { display: flex; gap: 8px; }
+  .aviso-cookies button {
+    min-height: 44px;
+    padding: 0 18px;
+    border-radius: 10px;
+    border: 1px solid var(--ac-marca);
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .aviso-cookies__recusar { background: transparent; color: var(--ac-marca); }
+  .aviso-cookies__aceitar { background: var(--ac-marca); color: #fff; }
+</style>
+
+<script>
+  (function () {
+    var ID_ANALYTICS = 'G-XXXXXXXXXX'; // troque pelo ID do Google Analytics 4
+    var CHAVE = 'consentimento-cookies';
+    var aviso = document.getElementById('aviso-cookies');
+
+    function carregarMedicao() {
+      if (window.__medicaoCarregada || ID_ANALYTICS.indexOf('XXXX') !== -1) return;
+      window.__medicaoCarregada = true;
+      var s = document.createElement('script');
+      s.async = true;
+      s.src = 'https://www.googletagmanager.com/gtag/js?id=' + ID_ANALYTICS;
+      document.head.appendChild(s);
+      window.dataLayer = window.dataLayer || [];
+      window.gtag = function () { window.dataLayer.push(arguments); };
+      window.gtag('js', new Date());
+      window.gtag('config', ID_ANALYTICS);
+      // Outros (Clarity, Pixel) entram aqui, só depois do aceite.
+    }
+
+    function evento(nome, dados) {
+      if (typeof window.gtag === 'function') window.gtag('event', nome, dados || {});
+    }
+
+    var escolha = null;
+    try { escolha = window.localStorage.getItem(CHAVE); } catch (e) { /* navegação privada */ }
+    if (escolha === 'aceito') carregarMedicao();
+    else if (escolha !== 'recusado' && aviso) aviso.hidden = false;
+
+    if (aviso) {
+      aviso.addEventListener('click', function (e) {
+        var botao = e.target.closest('[data-cookies]');
+        if (!botao) return;
+        var aceitou = botao.getAttribute('data-cookies') === 'aceitar';
+        try { window.localStorage.setItem(CHAVE, aceitou ? 'aceito' : 'recusado'); } catch (err) { /* sem armazenamento */ }
+        aviso.hidden = true;
+        if (aceitou) carregarMedicao();
+      });
+    }
+
+    document.addEventListener('click', function (e) {
+      if (!(e.target instanceof Element)) return;
+      if (e.target.closest('[data-cookies-abrir]')) {
+        e.preventDefault();
+        if (aviso) aviso.hidden = false;
+        return;
+      }
+      var link = e.target.closest('a[href]');
+      if (!link) return;
+      var href = link.getAttribute('href') || '';
+      var texto = (link.textContent || '').trim().slice(0, 60);
+      if (/wa\.me|api\.whatsapp\.com|^whatsapp:/i.test(href)) evento('clique_whatsapp', { link_text: texto });
+      else if (/^tel:/i.test(href)) evento('clique_telefone', { link_text: texto });
+      else if (/^mailto:/i.test(href)) evento('clique_email', { link_text: texto });
+    });
+
+    document.addEventListener('submit', function (e) {
+      evento('envio_formulario', { form_id: (e.target && e.target.id) || '' });
+    }, true);
+  })();
+</script>

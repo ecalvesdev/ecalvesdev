@@ -1,0 +1,391 @@
+/* ==========================================================================
+   SaaS Premium UI · vidro.css
+   Camada de vidro (inspirada no Liquid Glass da Apple) para o que FLUTUA
+   sobre a página: menus, dropdowns, popovers, paleta ⌘K, modais, folhas
+   (bottom sheets) e barras fixas. O conteúdo da página nunca é de vidro:
+   o desfoque quer dizer "esta camada está acima do resto".
+   Explicação completa: references/efeitos-e-movimento.md (seções 1 a 7).
+
+   COMO USAR
+   1. Carregue este arquivo POR ÚLTIMO, depois dos tokens da direção, do
+      base.css e do CSS das telas: as regras daqui precisam vencer o fundo
+      sólido que os componentes já têm.
+   2. Ajuste os dois trios RGB do :root (sem vírgulas):
+        --glass-tint  cor do vidro (normalmente a mesma de --surface-raised)
+        --glass-ink   neutro escuro da marca, usado em borda, sombra e scrim
+                      (sombra tingida parece mais cara que preto puro)
+   3. Ponha a classe no PAINEL que flutua (nunca no invólucro dele):
+        .glass         menus, popovers, paleta
+        .glass-strong  modais, folhas, listas longas e formulários
+        .glass-bar     barras fixas SEM menus dentro (tab bar, barra de salvar)
+        .glass-host    barras fixas COM menus dentro (o vidro vai no ::before)
+        .glass-scrim   fundo atrás de modal, folha e paleta
+      No shadcn/ui: className="glass" em DropdownMenuContent, PopoverContent
+      e CommandDialog; "glass-strong" em DialogContent e SheetContent;
+      "glass-scrim" em DialogOverlay e SheetOverlay.
+   4. Só as utilidades acima vêm ligadas. Os seletores genéricos (.menu,
+      .modal, .topbar...) ficam no bloco 8, COMENTADOS, porque em muitos
+      projetos esses nomes são o invólucro de tela cheia, e não o painel
+      (no Bootstrap, .modal cobre a tela inteira e o painel é .modal-content).
+      Ligados por padrão, eles pintavam a página de branco translúcido.
+   5. Tema escuro: o bloco 2 vale para .dark ou [data-theme="dark"]. Se a
+      direção é escura por padrão (Obsidian, Aurora), copie os valores
+      dele para o :root.
+   ========================================================================== */
+
+
+/* --------------------------------------------------------------------------
+   1. Tokens (tema claro)
+   -------------------------------------------------------------------------- */
+:root {
+  --glass-tint: 255 255 255; /* cor do vidro */
+  --glass-ink: 16 24 40; /* neutro escuro da marca (ex.: marinho 11 37 69) */
+
+  /* Opacidade do fundo: mais opaco = mais legível; menos opaco = mais vidro. */
+  --glass-alpha: 0.78; /* menus, popovers, paleta */
+  --glass-alpha-strong: 0.86; /* modais, folhas, listas longas, formulários */
+  --glass-alpha-bar: 0.72; /* barras fixas: o conteúdo rola por baixo */
+
+  /* blur transforma o fundo em manchas suaves; saturate impede que as cores
+     atrás fiquem acinzentadas ("lavadas") pelo branco translúcido. */
+  --glass-filter: saturate(1.8) blur(24px);
+  --glass-filter-bar: saturate(1.8) blur(20px);
+
+  /* Borda do vidro: anel externo fino + brilho interno, mais forte no topo
+     (luz vindo de cima). Feita com box-shadow para não mudar o tamanho. */
+  --glass-edge:
+    0 0 0 1px rgb(var(--glass-ink) / 0.08),
+    inset 0 0 0 1px rgb(255 255 255 / 0.6),
+    inset 0 1px 0 rgb(255 255 255 / 0.9);
+  /* Sombra larga e suave com spread negativo + sombra curta de contato. */
+  --glass-shadow:
+    0 24px 56px -20px rgb(var(--glass-ink) / 0.34),
+    0 6px 16px -8px rgb(var(--glass-ink) / 0.14);
+
+  --glass-line: rgb(var(--glass-ink) / 0.1); /* divisores dentro e na borda das barras */
+  --glass-hover: rgb(var(--glass-ink) / 0.06); /* hover de item DENTRO do vidro: translúcido também */
+
+  /* Scrim: escurece pouco e desfoca a página atrás do modal. */
+  --glass-scrim: rgb(var(--glass-ink) / 0.2);
+  --glass-scrim-filter: saturate(1.2) blur(10px);
+
+  /* Superfícies sólidas para os fallbacks (bloco 7). */
+  --glass-fallback: var(--surface-raised, rgb(var(--glass-tint)));
+  --glass-fallback-bar: var(--bg, rgb(var(--glass-tint)));
+}
+
+
+/* --------------------------------------------------------------------------
+   2. Tokens (tema escuro)
+   No escuro o vidro é a superfície elevada translúcida, a borda é um anel
+   branco fraco e a sombra é preta e densa.
+   -------------------------------------------------------------------------- */
+.dark,
+[data-theme="dark"] {
+  --glass-tint: 23 24 27;
+  --glass-ink: 0 0 0;
+  --glass-alpha: 0.72;
+  --glass-alpha-strong: 0.82;
+  --glass-alpha-bar: 0.68;
+  --glass-filter: saturate(1.5) blur(24px);
+  --glass-filter-bar: saturate(1.5) blur(20px);
+  --glass-edge:
+    0 0 0 1px rgb(255 255 255 / 0.08),
+    inset 0 1px 0 rgb(255 255 255 / 0.08);
+  --glass-shadow:
+    0 24px 64px -16px rgb(0 0 0 / 0.7),
+    0 8px 20px -8px rgb(0 0 0 / 0.4);
+  --glass-line: rgb(255 255 255 / 0.08);
+  --glass-hover: rgb(255 255 255 / 0.06);
+  --glass-scrim: rgb(0 0 0 / 0.45);
+  --glass-scrim-filter: saturate(1.1) blur(8px);
+  --glass-fallback: var(--surface-raised, rgb(var(--glass-tint)));
+  --glass-fallback-bar: var(--bg, rgb(var(--glass-tint)));
+}
+
+/* Fundos derivados. Ficam num seletor próprio, repetido em cada tema, porque
+   variável CSS herda o valor já calculado: se .dark estiver num <div> e não
+   no <html>, um --glass-bg definido só no :root continuaria claro. */
+:root,
+.dark,
+[data-theme] {
+  --glass-bg: rgb(var(--glass-tint) / var(--glass-alpha));
+  --glass-bg-strong: rgb(var(--glass-tint) / var(--glass-alpha-strong));
+  --glass-bg-bar: rgb(var(--glass-tint) / var(--glass-alpha-bar));
+}
+
+
+/* --------------------------------------------------------------------------
+   3. Camadas flutuantes
+   -------------------------------------------------------------------------- */
+
+/* Menus suspensos, dropdowns, popovers e paleta ⌘K */
+.glass {
+  background: var(--glass-bg);
+  -webkit-backdrop-filter: var(--glass-filter); /* Safari, inclusive iPhone */
+  backdrop-filter: var(--glass-filter);
+  box-shadow: var(--glass-edge), var(--glass-shadow);
+  border-color: transparent; /* a borda vem do --glass-edge */
+}
+
+/* Modais e folhas: mais opacos, porque têm texto longo e formulários */
+.glass-strong {
+  background: var(--glass-bg-strong);
+  -webkit-backdrop-filter: var(--glass-filter);
+  backdrop-filter: var(--glass-filter);
+  box-shadow: var(--glass-edge), var(--glass-shadow);
+  border-color: transparent;
+}
+
+/* Scrim: o fundo que cobre a página quando modal, folha ou paleta abre */
+.glass-scrim {
+  background: var(--glass-scrim);
+  -webkit-backdrop-filter: var(--glass-scrim-filter);
+  backdrop-filter: var(--glass-scrim-filter);
+}
+
+
+/* --------------------------------------------------------------------------
+   4. Barras fixas QUE CONTÊM MENUS: vidro no ::before
+
+   A armadilha: um elemento com backdrop-filter (ou filter, ou opacity < 1)
+   vira o "backdrop root" dos filhos. O menu suspenso dentro do cabeçalho
+   passa a desfocar só o próprio cabeçalho, e a página aparece NÍTIDA atrás
+   das opções. Nenhum erro aparece no console; o menu só parece sujo.
+
+   A correção: o cabeçalho fica transparente e sem filtro, e o vidro vai num
+   ::before atrás do conteúdo. O ::before é irmão do menu, não ancestral,
+   então o menu volta a desfocar a página.
+
+   Posição: o ::before se ancora na barra, então ela precisa estar
+   posicionada (sticky, fixed ou relative). A regra com :where() abaixo dá
+   position: relative só a barras que não têm posição nenhuma; como :where()
+   tem especificidade zero, qualquer sticky ou fixed que a barra já tenha
+   continua valendo. Sem isso, numa barra static o vidro cobriria a página.
+   Se a barra já usa ::before para outra coisa, troque para ::after aqui.
+   -------------------------------------------------------------------------- */
+:where(.glass-host) {
+  position: relative;
+}
+
+.glass-host {
+  background: transparent;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  isolation: isolate; /* prende o ::before atrás do conteúdo; não vira backdrop root */
+}
+
+.glass-host::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--glass-bg-bar);
+  -webkit-backdrop-filter: var(--glass-filter-bar);
+  backdrop-filter: var(--glass-filter-bar);
+  box-shadow: inset 0 -1px 0 var(--glass-line);
+  pointer-events: none;
+}
+
+/* Opcional: barra transparente no topo da página e vidro só depois que o
+   conteúdo rolou. Marque a barra com data-stuck="true" via JS (um
+   IntersectionObserver num elemento sentinela de 1px no topo da página).
+
+.glass-host[data-stuck="false"]::before {
+  opacity: 0;
+}
+.glass-host::before {
+  transition: opacity var(--dur-2, 180ms) var(--ease-out, ease-out);
+}
+*/
+
+
+/* --------------------------------------------------------------------------
+   5. Barras fixas SEM menus dentro: vidro direto no elemento
+   Tab bar inferior do celular, barra de "salvar alterações", rodapé fixo.
+   Se a sua tab bar abrir um menu "Mais" dentro dela, use .glass-host.
+   -------------------------------------------------------------------------- */
+.glass-bar {
+  background: var(--glass-bg-bar);
+  -webkit-backdrop-filter: var(--glass-filter-bar);
+  backdrop-filter: var(--glass-filter-bar);
+  box-shadow: inset 0 1px 0 var(--glass-line);
+}
+
+
+/* --------------------------------------------------------------------------
+   6. Entrada das camadas: aparecem "condensando" o vidro
+   Usa as propriedades individuais translate e scale, e não transform, de
+   propósito: elas se somam ao transform que o componente já usa para se
+   posicionar (modal centralizado com translate(-50%, -50%), popover
+   posicionado pelo Floating UI) em vez de sobrescrevê-lo, o que faria o
+   modal "voar" do canto da tela.
+
+   Se a sua biblioteca já anima a abertura (Radix com data-state e
+   tailwindcss-animate, Headless UI Transition, Framer Motion), APAGUE este
+   bloco para não animar duas vezes.
+   -------------------------------------------------------------------------- */
+@media (prefers-reduced-motion: no-preference) {
+  .glass,
+  .glass-strong {
+    animation: glass-in var(--dur-2, 180ms) var(--ease-out, cubic-bezier(0.16, 1, 0.3, 1)) both;
+  }
+
+  .glass-scrim {
+    animation: glass-scrim-in var(--dur-2, 180ms) var(--ease-out, cubic-bezier(0.16, 1, 0.3, 1)) both;
+  }
+}
+
+@keyframes glass-in {
+  from {
+    opacity: 0;
+    translate: 0 4px;
+    scale: 0.985;
+  }
+}
+
+@keyframes glass-scrim-in {
+  from {
+    opacity: 0;
+  }
+}
+
+
+/* --------------------------------------------------------------------------
+   7. Fallbacks e acessibilidade
+   Translúcido SEM desfoque é pior que sólido: mostra a página nítida atrás
+   do texto. Por isso, onde não há blur, a superfície vira sólida.
+   -------------------------------------------------------------------------- */
+
+/* Navegador sem suporte a backdrop-filter */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .glass,
+  .glass-strong {
+    background: var(--glass-fallback);
+  }
+
+  .glass-host::before,
+  .glass-bar {
+    background: var(--glass-fallback-bar);
+  }
+}
+
+/* "Reduzir transparência" ligado no sistema. Hoje reconhecido principalmente
+   pelos navegadores Chromium; onde não é, a regra é ignorada sem efeito. */
+@media (prefers-reduced-transparency: reduce) {
+  .glass,
+  .glass-strong {
+    background: var(--glass-fallback);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+
+  .glass-host::before,
+  .glass-bar {
+    background: var(--glass-fallback-bar);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+
+  .glass-scrim {
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+}
+
+/* "Aumentar contraste": sólido e com borda mais marcada */
+@media (prefers-contrast: more) {
+  .glass,
+  .glass-strong {
+    background: var(--glass-fallback);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+    box-shadow: 0 0 0 1px var(--border-strong, rgb(var(--glass-ink) / 0.4)), var(--glass-shadow);
+  }
+}
+
+/* Alto contraste do Windows: o navegador remove box-shadow, e sem isso a
+   camada perderia a borda e se confundiria com a página. */
+@media (forced-colors: active) {
+  .glass,
+  .glass-strong {
+    outline: 1px solid CanvasText;
+  }
+}
+
+
+/* --------------------------------------------------------------------------
+   8. OPCIONAL: vidro direto nas classes que o projeto já usa
+
+   Use só quando não dá para pôr .glass/.glass-strong no HTML (muitos
+   arquivos, componentes de terceiros). Antes de descomentar:
+
+   a) Rode um grep para cada nome:  grep -rn "class=\"[^\"]*\bmodal\b" src
+      (ou className=) e abra o elemento no DevTools.
+   b) Mantenha na lista só os nomes que são o PAINEL que flutua. Se o nome é
+      o invólucro de tela cheia (Bootstrap: .modal, .dropdown), troque pelo
+      painel (.modal-content, .dropdown-menu) ou apague. Vidro no invólucro
+      cobre a página com um véu branco e ainda vira backdrop root (bloco 4).
+   c) Em barras (.topbar, .topnav), confira se elas têm position sticky,
+      fixed ou relative: o ::before se ancora nelas.
+   d) Depois de ligar, abra as telas que usam cada classe, em 375 e 1280.
+
+:is(.menu, .dropdown-menu, .popover, .cmdk) {
+  background: var(--glass-bg);
+  -webkit-backdrop-filter: var(--glass-filter);
+  backdrop-filter: var(--glass-filter);
+  box-shadow: var(--glass-edge), var(--glass-shadow);
+  border-color: transparent;
+}
+:is(.modal-content, .sheet) {
+  background: var(--glass-bg-strong);
+  -webkit-backdrop-filter: var(--glass-filter);
+  backdrop-filter: var(--glass-filter);
+  box-shadow: var(--glass-edge), var(--glass-shadow);
+  border-color: transparent;
+}
+:is(.modal-backdrop, .sheet-backdrop, .cmdk-backdrop) {
+  background: var(--glass-scrim);
+  -webkit-backdrop-filter: var(--glass-scrim-filter);
+  backdrop-filter: var(--glass-scrim-filter);
+}
+:is(.topbar, .topnav) {
+  background: transparent;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  isolation: isolate;
+}
+:is(.topbar, .topnav)::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--glass-bg-bar);
+  -webkit-backdrop-filter: var(--glass-filter-bar);
+  backdrop-filter: var(--glass-filter-bar);
+  box-shadow: inset 0 -1px 0 var(--glass-line);
+  pointer-events: none;
+}
+.tabbar {
+  background: var(--glass-bg-bar);
+  -webkit-backdrop-filter: var(--glass-filter-bar);
+  backdrop-filter: var(--glass-filter-bar);
+  box-shadow: inset 0 1px 0 var(--glass-line);
+}
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  :is(.menu, .dropdown-menu, .popover, .cmdk, .modal-content, .sheet) { background: var(--glass-fallback); }
+  :is(.topbar, .topnav)::before, .tabbar { background: var(--glass-fallback-bar); }
+}
+@media (prefers-reduced-transparency: reduce) {
+  :is(.menu, .dropdown-menu, .popover, .cmdk, .modal-content, .sheet) {
+    background: var(--glass-fallback);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+  :is(.topbar, .topnav)::before, .tabbar {
+    background: var(--glass-fallback-bar);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+}
+   -------------------------------------------------------------------------- */

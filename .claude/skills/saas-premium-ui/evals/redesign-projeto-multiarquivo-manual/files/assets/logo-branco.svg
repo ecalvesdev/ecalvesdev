@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 232 48" width="232" height="48" role="img" aria-label="Feira em Casa">
+  <!-- Logo Feira em Casa (2022): versão branca, para fundo verde ou foto escura. Não redesenhar. -->
+  <path d="M6 42 C6 20 20 6 42 6 C42 28 28 42 6 42 Z" fill="#FFFFFF"/>
+  <path d="M9 39 L31 17" stroke="#2E7D32" stroke-width="2.6" stroke-linecap="round" fill="none"/>
+  <path d="M17 31 L17 23 M23 25 L23 19 M23 25 L29 25 M17 31 L24 31" stroke="#2E7D32" stroke-width="2" stroke-linecap="round" fill="none"/>
+  <text x="54" y="33" font-family="Nunito, 'Arial Rounded MT Bold', Arial, sans-serif" font-size="23" font-weight="800" fill="#FFFFFF" letter-spacing="-0.3">Feira em Casa</text>
+</svg>

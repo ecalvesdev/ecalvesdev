@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: crm-leads-lista-detalhe
+expected_outcome: |
+  Um arquivo HTML único com a tela de Leads de um CRM B2B: tabela/lista com busca, filtros em chips,
+  status, valor, responsável e última interação, e um painel de detalhe lateral com timeline de
+  atividades que abre ao clicar num lead. Visual premium e dados realistas.
