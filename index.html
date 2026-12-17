@@ -1105,6 +1105,56 @@ html:not(.js) .sv__rail{overflow-x:auto}html:not(.js) .sv__i{width:var(--aw)}htm
 .js .fx.foi[data-fx]{opacity:1;transform:none;filter:none;clip-path:inset(-20% -20% -20% -20%)}
 .js .fx.foi[data-fx]:not([data-fx=clip]){clip-path:none}
 @media (prefers-reduced-motion:reduce){.js .fx{transition:none}}
+
+/* Refinamento (revisão Impeccable): leitura, contraste e menos enfeite */
+p,dd,li,figcaption{text-wrap:pretty}
+h1,h2,h3{text-wrap:balance}
+.secao{padding-block:clamp(64px,7.6vw,112px)}
+.secao .titulo,.eu .titulo,.secao .sv__cab .titulo{margin-top:0}
+/* telas do topo: nada abaixo de 11px e selo legível */
+.lq-scr small,.lq-chat small,.lq-toast small{font:400 11px/1.3 var(--f-sans)}
+.lq-head u{color:#05271a;font:600 11px/1.2 var(--f-sans);text-transform:none}
+.lq-chat>span{padding:6px 9px;font-size:11px;line-height:1.3}
+.lq-chat .de,.lq-chat .ia{border-inline:0}
+.lq-list i{font:600 11px var(--f-sans)}
+.lq-list em{color:var(--text-3);font:400 11px var(--f-sans)}
+.lq-steps>span{font-size:11px;line-height:1.25}
+.lq-ph .lq-tag{border-left:0;font:400 11px/1.3 var(--f-sans)}
+/* rótulos curtos na fonte do site, sem caixa alta espaçada */
+.eu-dado dt{font:600 .9rem/1.3 var(--f-sans);letter-spacing:0;text-transform:none}
+.rodape__lista span,.final__redes span,.calc-plabel,.orb-corelbl{font:400 .9rem/1.4 var(--f-sans);letter-spacing:0;text-transform:none}
+.calc-plabel{color:var(--text-2);font-size:1rem}
+/* sem faixa colorida na lateral das caixas */
+.eu-dados{padding-left:0}.eu-dados::before,.eu-dados::after{content:none}
+.eu-dado:first-child{padding-top:0}
+.cel-fact{border-left:1px solid var(--line-2)}
+.cel-note.is-hot::after{content:none}
+/* luz só onde tem motivo */
+.calc-big{color:var(--verde);text-shadow:none}
+.ix__cv{box-shadow:0 0 0 1px #ffffff2e,0 46px 80px -30px #000}
+.orb-node.is-active{box-shadow:0 18px 30px -16px #000}
+#processo .orb-core{box-shadow:inset -18px -24px 40px #0009,inset 14px 16px 26px #ffffff2e,0 34px 70px -18px #000e}
+.cel-clock{background:none;color:#ffffff14}
+/* movimento sem quique */
+.ix__card{transition:opacity .35s,transform .55s var(--ease)}
+.ix__go{transition:transform .45s var(--ease),stroke .3s}
+.cel-note.is-in{animation-timing-function:var(--ease)}
+/* projetos: os outros nomes continuam legíveis */
+.ix.is-quente .ix__l:not(.is-on) .ix__tx{opacity:.74}
+.ix__f[aria-pressed=true] sup{color:#fff}
+/* etapas: um número e uma barra, sem repetir a contagem */
+.orb-panel .orb-ptop{position:absolute;right:var(--s-6);top:var(--s-5);z-index:1;margin:0}
+.orb-ptop>span:first-child,.orb-spark{display:none}
+/* a hora já está no celular e o número da lista não informa nada */
+.cel-pill,.ix__no,.ix__big{display:none}
+.ix__in{grid-template-columns:minmax(0,1fr) 34px}
+/* trilho lateral: o nome só aparece ao passar o mouse ou focar */
+.rail__n.atual:not(:hover):not(:focus-visible) span{opacity:0;transform:translate(8px,-50%)}
+@media (min-width:1180px){.sv__rail{-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 130px),transparent calc(100% - 56px));mask-image:linear-gradient(90deg,#000 calc(100% - 130px),transparent calc(100% - 56px))}}
+@media (max-width:760px){.ix.is-quente .ix__l:not(.is-on) .ix__tx{opacity:.8}}
+@media (max-width:899px){.cel-feixe,.orb-corelbl{display:none}}
+.lq-chat>span{max-width:92%}
+.rodape__leg{display:flex;flex-wrap:wrap;gap:0 var(--s-5)}.rodape__leg a{display:inline-flex;align-items:center;min-height:44px;color:var(--text-2);text-underline-offset:4px}.rodape__leg a:hover,.rodape__leg a:focus-visible{color:var(--text)}
 </style>
 </head>
 <body>
@@ -1137,7 +1187,7 @@ html:not(.js) .sv__rail{overflow-x:auto}html:not(.js) .sv__i{width:var(--aw)}htm
         <p class="lead rv">Crio páginas, sistemas de gestão, automações e integrações com IA para quem quer menos trabalho repetido e mais controle.</p>
         <div class="acoes rv">
 <a class="btn-acao" href="https://wa.me/5562992066804?text=Ol%C3%A1%2C%20Elias!%20Vi%20seu%20portf%C3%B3lio%20e%20quero%20conversar." target="_blank" rel="noopener"><span class="btn-acao__fx" aria-hidden="true"></span><span class="btn-acao__txt"><span class="rola"><span>Entrar em contato</span><span aria-hidden="true">Entrar em contato</span></span></span><span class="btn-acao__ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/></svg><svg viewBox="0 0 24 24"><path d="M6 18L18 6M9 6h9v9"/></svg></span></a>
-<a class="btn-ver" href="#projetos"><span class="btn-ver__n" aria-hidden="true">03</span><span class="btn-ver__txt"><span class="rola"><span>Ver projetos</span><span aria-hidden="true">Ver projetos</span></span></span><span class="btn-ver__ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 5v14M6 13l6 6 6-6"/></svg><svg viewBox="0 0 24 24"><path d="M12 5v14M6 13l6 6 6-6"/></svg></span></a>
+<a class="btn-ver" href="#projetos"><span class="btn-ver__txt"><span class="rola"><span>Ver projetos</span><span aria-hidden="true">Ver projetos</span></span></span><span class="btn-ver__ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 5v14M6 13l6 6 6-6"/></svg><svg viewBox="0 0 24 24"><path d="M12 5v14M6 13l6 6 6-6"/></svg></span></a>
         </div>
       </div>
 
@@ -1168,7 +1218,7 @@ html:not(.js) .sv__rail{overflow-x:auto}html:not(.js) .sv__i{width:var(--aw)}htm
                   <span class="de">Oi! Vocês têm esse modelo?</span>
                   <span class="ia">Tem sim! Quer ver o preço?<small>resposta automática</small></span>
                   <span class="de">Quero. Como peço?</span>
-                  <span class="ia">Já mandei o link. Se preferir, chamo uma pessoa.<small>resposta automática</small></span>
+                  <span class="ia">Já mandei o link. Se preferir, chamo uma pessoa.</span>
                 </span>
               </button>
             </div>
@@ -1214,7 +1264,6 @@ html:not(.js) .sv__rail{overflow-x:auto}html:not(.js) .sv__i{width:var(--aw)}htm
   <div class="wrap">
     <div class="eu-in">
       <div class="eu-cab">
-        <span class="rotulo">Quem sou eu</span>
         <h2 class="titulo" id="sobre-t">Prazer, eu sou o <em>Elias Castro</em></h2>
         <p class="eu-cargo">Desenvolvedor</p>
         <p class="eu-lead">Do primeiro contato até o projeto funcionando, você fala direto comigo.</p>
@@ -1247,7 +1296,6 @@ html:not(.js) .sv__rail{overflow-x:auto}html:not(.js) .sv__i{width:var(--aw)}htm
 <section class="secao secao--cheia" id="problemas" aria-labelledby="problemas-t">
   <div class="wrap">
     <div class="cab">
-      <span class="rotulo rv">Problemas</span>
       <h2 class="titulo rv" id="problemas-t">Quanto você perde enquanto está <em>ocupado?</em></h2>
       <p class="fecho rv" style="max-width:46ch;color:var(--text-2);font-size:var(--fs-lead);margin:0">Cada um tem solução. Comece pelo que mais custa caro hoje.</p>
     </div>
@@ -1309,7 +1357,6 @@ html:not(.js) .sv__rail{overflow-x:auto}html:not(.js) .sv__i{width:var(--aw)}htm
     <div class="bloco calc rv" id="calculadora" data-ramp="2">
       <div class="calc-in">
         <div>
-          <p class="calc-pill"><i></i>O problema em números</p>
           <h3 class="calc-t">Quanto custa <span>demorar para responder?</span></h3>
           <p class="calc-lead">Coloque os seus números. A parte dos contatos que desiste por causa da demora vira dinheiro que fica na mesa todo mês.</p>
           <div class="calc-ctrl">
@@ -1322,7 +1369,7 @@ html:not(.js) .sv__rail{overflow-x:auto}html:not(.js) .sv__i{width:var(--aw)}htm
           <div style="margin-top:var(--s-6)"><a class="btn-acao" href="https://wa.me/5562992066804?text=Ol%C3%A1%2C%20Elias!%20Vi%20seu%20portf%C3%B3lio%20e%20quero%20conversar." target="_blank" rel="noopener"><span class="btn-acao__fx" aria-hidden="true"></span><span class="btn-acao__txt"><span class="rola"><span>Entrar em contato</span><span aria-hidden="true">Entrar em contato</span></span></span><span class="btn-acao__ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/></svg><svg viewBox="0 0 24 24"><path d="M6 18L18 6M9 6h9v9"/></svg></span></a></div>
         </div>
         <div class="calc-panel">
-          <p class="calc-plabel"><span>Recuperável em 12 meses</span><span class="calc-live">ao vivo</span></p>
+          <p class="calc-plabel"><span>Recuperável em 12 meses</span></p>
           <p class="calc-big" aria-live="polite"><small>R$</small><span class="calc-num">0</span></p>
           <p class="calc-sub"><span><b class="calc-pm">R$ 0</b> por mês</span><span><b class="calc-pc">0</b> contatos perdidos por mês</span><span><b class="calc-pl">R$ 0</b> deixados por mês</span></p>
           <div class="calc-chart"><svg class="calc-svg" aria-hidden="true"></svg><div class="calc-tip" aria-hidden="true"></div></div>
@@ -1336,7 +1383,7 @@ html:not(.js) .sv__rail{overflow-x:auto}html:not(.js) .sv__i{width:var(--aw)}htm
 <section class="secao secao--cheia secao--clara" id="servicos" aria-labelledby="servicos-t">
   <div class="sv" id="ajudo">
     <div class="wrap"><div class="sv__cab">
-      <div><span class="rotulo">Serviços</span><h2 class="titulo" id="servicos-t">O que eu <em>faço</em></h2></div>
+      <div><h2 class="titulo" id="servicos-t">O que eu <em>faço</em></h2></div>
       <div class="sv__nav"><button class="sv__s" type="button" data-dir="-1" aria-label="Serviço anterior"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M11 4 6 9l5 5"/></svg></button><button class="sv__s" type="button" data-dir="1" aria-label="Próximo serviço"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="m7 4 5 5-5 5"/></svg></button></div>
     </div></div>
     <div class="sv__rail"><ol class="sv__track">
@@ -1408,9 +1455,8 @@ html:not(.js) .sv__rail{overflow-x:auto}html:not(.js) .sv__i{width:var(--aw)}htm
 <section class="secao secao--cheia" id="projetos" aria-labelledby="projetos-t">
   <div class="wrap">
     <div class="cab">
-      <span class="rotulo rv">Projetos</span>
       <h2 class="titulo rv" id="projetos-t">Projetos e <em>demonstrações</em></h2>
-      <p class="fecho rv" style="max-width:46ch;color:var(--text-2);font-size:var(--fs-lead);margin:0"><span class="so-mouse">Passe o mouse para ver funcionando e clique para abrir em tela cheia.</span><span class="so-toque">Role para ver cada um funcionando e toque para abrir em tela cheia.</span></p>
+      <p class="fecho rv" style="max-width:46ch;color:var(--text-2);font-size:var(--fs-lead);margin:0"><span class="so-mouse">Passe o mouse para ver funcionando e clique para abrir em tela cheia.</span><span class="so-toque">Toque em um projeto para ver o vídeo em tela cheia.</span></p>
     </div>
     <div class="ix">
       <p class="ix__big" aria-hidden="true"><span>01</span></p>
@@ -1438,7 +1484,7 @@ html:not(.js) .sv__rail{overflow-x:auto}html:not(.js) .sv__i{width:var(--aw)}htm
   </div>
   <dialog class="lb" id="lb" aria-label="Projeto ampliado">
     <form method="dialog"><button class="lb__x" aria-label="Fechar">Fechar</button></form>
-    <img alt="" src="" hidden>
+    <img alt="" hidden>
     <video controls playsinline preload="none" hidden></video>
     <p class="lb__cap"></p>
   </dialog>
@@ -1448,9 +1494,8 @@ html:not(.js) .sv__rail{overflow-x:auto}html:not(.js) .sv__i{width:var(--aw)}htm
   <div class="wrap">
     <div class="orb-in">
       <div class="orb-cab">
-        <p class="orb-pill"><i></i>Processo · 3 etapas</p>
         <h2 class="titulo" id="processo-t">Como eu <em>trabalho</em></h2>
-        <p class="orb-lead">Clique em uma etapa para ver.</p>
+        <p class="orb-lead">Escolha uma etapa para ver.</p>
         </div>
       <div class="orb-pan">
         <ul class="orb-list">
@@ -1468,7 +1513,6 @@ html:not(.js) .sv__rail{overflow-x:auto}html:not(.js) .sv__i{width:var(--aw)}htm
           </div>
           <div class="orb-dots" aria-hidden="true"></div>
         </div>
-        <div class="orb-cta"><a class="btn-acao" href="https://wa.me/5562992066804?text=Ol%C3%A1%2C%20Elias!%20Vi%20seu%20portf%C3%B3lio%20e%20quero%20conversar." target="_blank" rel="noopener"><span class="btn-acao__fx" aria-hidden="true"></span><span class="btn-acao__txt"><span class="rola"><span>Entrar em contato</span><span aria-hidden="true">Entrar em contato</span></span></span><span class="btn-acao__ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/></svg><svg viewBox="0 0 24 24"><path d="M6 18L18 6M9 6h9v9"/></svg></span></a></div>
       </div>
       <div class="orb-stage">
         <svg class="orb-lines" aria-hidden="true"></svg>
@@ -1485,10 +1529,8 @@ html:not(.js) .sv__rail{overflow-x:auto}html:not(.js) .sv__i{width:var(--aw)}htm
     <div class="final">
       <div class="final__arte" aria-hidden="true"><i class="r r1"></i><i class="r r2"></i><i class="r r3"></i><i class="o o1"></i><i class="o o2"></i><div class="logo3d"><img src="Assets/web/logo-ec-640.webp" width="640" height="347" alt="" loading="lazy"></div></div>
       <span class="final__c final__c--a" aria-hidden="true"></span><span class="final__c final__c--b" aria-hidden="true"></span>
-      <span class="rotulo">Vamos conversar</span>
       <h2 class="final__t" id="contato-t">Vamos tirar esse peso da <em>sua rotina?</em></h2>
       <p class="final__p">Sou eu que converso com você e desenvolvo o projeto. Atendo todo o Brasil.</p>
-      <ul class="final__chips"><li>Conversa direta</li><li>Todo o Brasil</li><li>Tudo negociável</li></ul>
       <div class="final__acoes">
         <span class="final__pulso"><a class="btn-acao" href="https://wa.me/5562992066804?text=Ol%C3%A1%2C%20Elias!%20Vi%20seu%20portf%C3%B3lio%20e%20quero%20conversar." target="_blank" rel="noopener"><span class="btn-acao__fx" aria-hidden="true"></span><span class="btn-acao__txt"><span class="rola"><span>Entrar em contato</span><span aria-hidden="true">Entrar em contato</span></span></span><span class="btn-acao__ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/></svg><svg viewBox="0 0 24 24"><path d="M6 18L18 6M9 6h9v9"/></svg></span></a></span>
         <p class="final__redes"><span>Me acompanhe</span>
@@ -1503,11 +1545,11 @@ html:not(.js) .sv__rail{overflow-x:auto}html:not(.js) .sv__i{width:var(--aw)}htm
   <div class="wrap rodape__in">
     <div class="rodape__marca"><img class="rodape__logo" src="Assets/web/logo-texto-360.webp" srcset="Assets/web/logo-texto-360.webp 360w, Assets/web/logo-texto-800.webp 800w" sizes="150px" width="360" height="228" alt="Elias Castro, desenvolvedor" loading="lazy"><p>Páginas, sistemas, automações e integrações com IA</p></div>
     <ul class="rodape__lista">
-      <li><span>WhatsApp</span><a href="tel:+5562992066804">(62) 99206-6804</a></li>
+      <li><span>WhatsApp</span><a href="https://wa.me/5562992066804" target="_blank" rel="noopener">(62) 99206-6804</a></li>
       <li><span>Instagram</span><a href="https://instagram.com/ecalvesdev" target="_blank" rel="noopener">@ecalvesdev</a></li>
       <li><span>GitHub</span><a href="https://github.com/ecalvesdev" target="_blank" rel="noopener">ecalvesdev</a></li>
     </ul>
-    <p class="rodape__leg"><span>Política de Privacidade</span> · <span>Termos de Uso</span></p>
+    <p class="rodape__leg"><a href="politica-de-privacidade.html">Política de Privacidade</a><a href="termos-de-uso.html">Termos de Uso</a></p>
     <p class="rodape__aviso">Os resultados variam conforme cada projeto. Os itens marcados como "Exemplo" são ilustrações, não clientes.</p>
   </div>
 </footer>
@@ -2182,8 +2224,8 @@ a.addEventListener('click',function(ev){
 f.addEventListener('pointermove',function(e){var r=f.getBoundingClientRect();f.style.setProperty('--mx',(e.clientX-r.left)+'px');f.style.setProperty('--my',(e.clientY-r.top)+'px')});
 })();
 (function(){var b=document.getElementById('topoBtn'),h=document.querySelector('.dobra');if(!b||!h)return;
-var on=false,tk=false;
-function chk(){tk=false;var v=scrollY>h.offsetHeight-120;if(v!==on){on=v;b.classList.toggle('on',v);b.tabIndex=v?0:-1}}
+var on=false,tk=false,ant=scrollY,sobe=false;
+function chk(){tk=false;var y=scrollY;if(Math.abs(y-ant)>6){sobe=y<ant;ant=y}var v=sobe&&y>h.offsetHeight-120;if(v!==on){on=v;b.classList.toggle('on',v);b.tabIndex=v?0:-1}}
 addEventListener('scroll',function(){if(!tk){tk=true;requestAnimationFrame(chk)}},{passive:true});addEventListener('resize',chk);chk();
 b.addEventListener('click',function(){var rm=matchMedia('(prefers-reduced-motion: reduce)').matches;scrollTo({top:0,behavior:rm?'auto':'smooth'});try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}});
 })();
